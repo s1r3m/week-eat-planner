@@ -17,12 +17,21 @@ from week_eat_planner.exceptions import (
 )
 
 
-async def test_create_user__valid_data__user_created(client):
+async def test_create_user__valid_data__user_created_and_session_set(client):
     signup_data = UserCreate(email=EMAIL, password=PASSWORD, username=USERNAME).model_dump(mode='json')
     response = await client.post(AppUrl.AUTH_SIGNUP, json=signup_data)
 
     assert response.status_code == status.HTTP_201_CREATED
-    assert not response.cookies.get(SESSION_COOIKE_NAME)
+    assert response.cookies.get(SESSION_COOIKE_NAME)
+    body = response.json()
+    assert body.pop('id')
+    assert body == {
+        'email': EMAIL,
+        'username': USERNAME,
+        'is_email_verified': False,
+        'avatar_url': None,
+        'oauth_provider': None,
+    }
 
 
 @pytest.mark.parametrize(
