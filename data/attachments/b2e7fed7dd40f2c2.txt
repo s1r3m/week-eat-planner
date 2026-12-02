@@ -1,5 +1,0 @@
-Status: 401
-Headers:
-{'server': 'nginx/1.31.10', 'date': 'Wed, 02 Dec 2026 20:27:22 GMT', 'content-type': 'application/json', 'content-length': '40', 'connection': 'keep-alive', 'vary': 'Origin'}
-Body:
-{"detail":"No session token in request"}

@@ -1,5 +1,0 @@
-POST http://localhost:81/api/auth/verify
-Headers:
-{'host': 'localhost:81', 'accept': '*/*', 'accept-encoding': 'gzip, deflate', 'connection': 'keep-alive', 'user-agent': 'python-httpx/0.28.1', 'cookie': 'wep_session=z1jKDSakgxu822Z0bCELCIaxnd_iDRja89B2ybG3QyI', 'content-length': '55', 'content-type': 'application/json'}
-Body:
-{"token":"j26ofZxUyZx5B9vW3fj--tfoU1Ijjp8MiG2Y7jzvCTg"}

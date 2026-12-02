@@ -1,4 +1,0 @@
-POST http://localhost:81/api/auth/logout
-Headers:
-{'host': 'localhost:81', 'content-length': '0', 'accept': '*/*', 'accept-encoding': 'gzip, deflate', 'connection': 'keep-alive', 'user-agent': 'python-httpx/0.28.1', 'cookie': 'wep_session=wJab3lQgMYn_29dPFDiGj62tlYSq891t8wbYBILnsd0; wep_session=wJab3lQgMYn_29dPFDiGj62tlYSq891t8wbYBILnsd0'}
-Body:

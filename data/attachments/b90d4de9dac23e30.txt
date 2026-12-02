@@ -1,1 +1,0 @@
-2026-12-02 20:27:22.652 +00:00 | ERROR    | wep_qa.clients.api_client:_call:60 - Unexpected status code: 500, expected: 201: Internal Server Error
