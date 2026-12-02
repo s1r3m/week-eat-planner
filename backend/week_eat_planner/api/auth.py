@@ -26,24 +26,19 @@ router = APIRouter(tags=['Auth'])
 async def create_user(
     user_data: UserCreate,
     session: Annotated[AsyncSession, Depends(db.get_db_commit)],
+    response: Response,
 ) -> User:
-    """Register a user with an email address, password, and display name.
-
-    Args:
-        user_data: Password account details for the new user.
-        session: Database session committed by the dependency after the endpoint returns.
-
-    Returns:
-        The created user record, serialized as UserRead.
-
-    Raises:
-        UserAlreadyExistsException: If the email is already registered (HTTP 409).
-    """
     logger.info(f'Got POST {AppUrl.AUTH_SIGNUP} request for {user_data.email}')
     auth_service = AuthService(session)
     created_user = await auth_service.register_user(user_data)
     activation_token = await auth_service.create_activation_token(created_user)
+
+    logger.info(f'Send activation email to user {created_user.id}')
     await EmailService().send_activation_email(created_user, activation_token)
+
+    logger.info(f'Log the user {created_user.id} in')
+    session_token = await SessionService(session).create_session_token(created_user)
+    set_session_cookie(response, session_token)
 
     return created_user
 

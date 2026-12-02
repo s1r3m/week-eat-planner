@@ -16,8 +16,8 @@ export const useLoginForm = () => {
 
 		try {
 			await loginRequest({
-				password: form.password,
 				email: form.email,
+				password: form.password,
 			} satisfies LoginPayload)
 		} catch (error) {
 			password.value = ''
