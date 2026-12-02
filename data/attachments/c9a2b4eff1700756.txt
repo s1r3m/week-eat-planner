@@ -1,0 +1,5 @@
+Status: 500
+Headers:
+{'server': 'nginx/1.31.10', 'date': 'Wed, 02 Dec 2026 20:27:22 GMT', 'content-type': 'text/plain; charset=utf-8', 'content-length': '21', 'connection': 'keep-alive'}
+Body:
+Internal Server Error

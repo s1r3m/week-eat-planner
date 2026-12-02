@@ -1,0 +1,4 @@
+POST http://localhost:81/api/auth/reactivate
+Headers:
+{'host': 'localhost:81', 'content-length': '0', 'accept': '*/*', 'accept-encoding': 'gzip, deflate', 'connection': 'keep-alive', 'user-agent': 'python-httpx/0.28.1', 'cookie': 'wep_session=C4HUT4Df1IO7lekLn23iCVKGWfIqjrQvtkXMVK0-0E8; wep_session=C4HUT4Df1IO7lekLn23iCVKGWfIqjrQvtkXMVK0-0E8'}
+Body:
