@@ -33,6 +33,17 @@ def created_user(actions: Actions) -> User:
 
 
 @pytest.fixture
+def created_user_2(actions: Actions) -> User:
+    user = User(email='user_2@wep.com', password='Us3rPas$w04d_2', username='User 2')
+    response = actions.user.register_user(user)
+    body = response.json()
+    user.id = body['id']
+    user.activation_token = actions.user.get_activation_token(user)
+
+    return user
+
+
+@pytest.fixture
 def auth_user(actions: Actions, created_user: User) -> User:
     actions.user.login_user(created_user)
 
@@ -46,6 +57,13 @@ def activated_user(actions: Actions, auth_user: User) -> User:
     auth_user.activation_token = activation_token
 
     return auth_user
+
+
+@pytest.fixture
+def user_2(actions: Actions, created_user_2: User) -> User:
+    actions.user.login_user(created_user_2)
+
+    return created_user_2
 
 
 @pytest.fixture

@@ -22,6 +22,12 @@ class Error(ErrorData, Enum):
     BAD_CREDENTIALS = HTTPStatus.UNAUTHORIZED, 'Could not validate credentials'
     EMAIL_IS_TAKEN = HTTPStatus.CONFLICT, 'User already exists'
     NO_SESSION_IN_REQUEST = HTTPStatus.UNAUTHORIZED, 'No session token in request'
+    WEEK_EMPTY_NAME = HTTPStatus.CONFLICT, 'Name must be provided'
+    WEEK_FORBIDDEN_TPL = HTTPStatus.FORBIDDEN, 'Week {} forbidden'
+
+    def fill(self, data: str) -> Error:
+        self.detail = self.detail.format(data)
+        return self
 
 
 class Header(StrEnum):
