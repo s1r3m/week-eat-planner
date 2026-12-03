@@ -25,9 +25,8 @@ class Error(ErrorData, Enum):
     WEEK_EMPTY_NAME = HTTPStatus.CONFLICT, 'Name must be provided'
     WEEK_FORBIDDEN_TPL = HTTPStatus.FORBIDDEN, 'Week {} forbidden'
 
-    def fill(self, data: str) -> Error:
-        self.detail = self.detail.format(data)
-        return self
+    def fill(self, *args: str) -> ErrorData:
+        return ErrorData(code=self.code, detail=self.detail.format(*args))
 
 
 class Header(StrEnum):
