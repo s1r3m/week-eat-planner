@@ -95,7 +95,7 @@ class AssertionActions(BaseActions):
             for week in weeks
         ]
         actual = sorted(body, key=lambda week: week['id'])
-        assert actual == sorted(expected, key=lambda week: week['id'])
+        assert actual == sorted(expected, key=lambda week: week['id'] or '')  # Thanks, mypy
 
     @allure.step
     def check_get_week_response(self, response: Response, user: User, week: Week) -> None:
