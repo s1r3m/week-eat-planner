@@ -97,7 +97,6 @@ class AssertionActions(BaseActions):
         actual = sorted(body, key=lambda week: week['id'])
         assert actual == sorted(expected, key=lambda week: week['id'])
 
-
     @allure.step
     def check_get_week_response(self, response: Response, user: User, week: Week) -> None:
         expected_body = response.json()
