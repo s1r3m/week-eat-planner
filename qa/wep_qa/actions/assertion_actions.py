@@ -66,3 +66,12 @@ class AssertionActions(BaseActions):
             'avatar_url': None,
             'oauth_provider': None,
         }
+
+    def check_weeks_response(self, response: Response, user: User) -> None:
+        assert response.json() == [
+            {
+                'id': week.id,
+                'name': week.name,
+            }
+            for week in user.weeks
+        ]

@@ -51,3 +51,7 @@ class UserActions(BaseActions):
     def resend_activation_token(self, user: User) -> Response:
         response = self._clients.api.post_resend_activation(user.session)
         return response
+
+    @allure.step
+    def get_weeks(self, user: User) -> Response:
+        return self._clients.api.get_weeks(user.session)

@@ -90,6 +90,8 @@ class WepApiClient(BaseApiClient):
     AUTH_SIGNUP = '/api/auth/signup'
     AUTH_VERIFY = '/api/auth/verify'
 
+    WEEKS = '/api/weeks'
+
     USER = '/api/user'
 
     @allure.step
@@ -148,4 +150,13 @@ class WepApiClient(BaseApiClient):
             url=self.AUTH_RESEND,
             cookies={AUTH_SESSION: session or ''},
             expected_status_code=HTTPStatus.CREATED,
+        )
+
+    @allure.step
+    def get_weeks(self, session: str) -> Response:
+        return self._call(
+            method=HTTPMethod.GET,
+            url=self.WEEKS,
+            cookies={AUTH_SESSION: session or ''},
+            expected_status_code=HTTPStatus.OK,
         )
