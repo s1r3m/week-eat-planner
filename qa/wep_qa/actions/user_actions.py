@@ -3,7 +3,7 @@ from httpx import Response
 
 from wep_qa.actions.base_actions import BaseActions
 from wep_qa.constants import AUTH_SESSION, Header
-from wep_qa.qa_models import User
+from wep_qa.qa_models import User, Week
 from wep_qa.utils import parse_response_header
 
 
@@ -53,5 +53,26 @@ class UserActions(BaseActions):
         return response
 
     @allure.step
+    def create_week(self, user: User, week: Week) -> Response:
+        response = self._clients.api.post_weeks(week.name, user.session)
+
+        body = response.json()
+        week.id = body['id']
+        user.weeks.append(week)
+        return response
+
+    @allure.step
     def get_weeks(self, user: User) -> Response:
         return self._clients.api.get_weeks(user.session)
+
+    @allure.step
+    def get_week(self, user: User, week: Week) -> Response:
+        return self._clients.api.get_week(user.session, week.id or '')
+
+    @allure.step
+    def delete_week(self, user: User, week: Week) -> Response:
+        assert week.id, f'The week {week.name} was not created'
+        response = self._clients.api.delete_week(user.session, week.id)
+
+        user.weeks.remove(week)
+        return response

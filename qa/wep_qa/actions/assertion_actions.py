@@ -3,8 +3,8 @@ from httpx import Response
 from pytest import ExceptionInfo
 
 from wep_qa.actions.base_actions import BaseActions
-from wep_qa.constants import AUTH_SESSION, Error, Header
-from wep_qa.qa_models import User
+from wep_qa.constants import AUTH_SESSION, MEALS_PER_DAY_COUNT, WEEK_DAYS_COUNT, Error, Header
+from wep_qa.qa_models import User, Week
 from wep_qa.utils import parse_response_header
 
 
@@ -67,11 +67,46 @@ class AssertionActions(BaseActions):
             'oauth_provider': None,
         }
 
-    def check_weeks_response(self, response: Response, user: User) -> None:
+    @allure.step
+    def check_create_week_response(self, response: Response, user: User, week: Week) -> None:
+        assert response.json() == {
+            'id': week.id,
+            'user_id': user.id,
+            'name': week.name,
+        }
+
+    @allure.step
+    def check_user_weeks(self, user: User) -> None:
+        response = self._clients.api.get_weeks(user.session)
+        self._check_weeks_response(response, user, *user.weeks)
+
+    @allure.step
+    def check_weeks_response(self, response: Response, user: User, *weeks: Week) -> None:
+        self._check_weeks_response(response, user, *weeks)
+
+    def _check_weeks_response(self, response: Response, user: User, *weeks: Week) -> None:
         assert response.json() == [
             {
                 'id': week.id,
+                'user_id': user.id,
                 'name': week.name,
             }
-            for week in user.weeks
+            for week in weeks
         ]
+
+    @allure.step
+    def check_get_week_response(self, response: Response, user: User, week: Week) -> None:
+        expected_body = response.json()
+        week_days = expected_body.pop('week_days')
+        assert len(week_days) == WEEK_DAYS_COUNT
+        for day in week_days:
+            assert len(day['slots']) == MEALS_PER_DAY_COUNT
+        assert expected_body == {
+            'id': week.id,
+            'user_id': user.id,
+            'name': week.name,
+        }
+
+    @allure.step
+    def check_delete_week_response(self, response: Response) -> None:
+        assert not response.text

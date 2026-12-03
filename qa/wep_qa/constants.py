@@ -6,6 +6,9 @@ EMAIL = 'user@wep.com'
 PASSWORD = 'S3cr3tPa$$'
 AUTH_SESSION = 'wep_session'
 
+WEEK_DAYS_COUNT = 7
+MEALS_PER_DAY_COUNT = 4
+
 
 @dataclass
 class ErrorData:

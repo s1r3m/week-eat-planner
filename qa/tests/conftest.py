@@ -4,7 +4,7 @@ import pytest
 
 from wep_qa.actions import Actions
 from wep_qa.constants import EMAIL
-from wep_qa.qa_models import User
+from wep_qa.qa_models import User, Week
 
 
 @pytest.fixture
@@ -46,3 +46,11 @@ def activated_user(actions: Actions, auth_user: User) -> User:
     auth_user.activation_token = activation_token
 
     return auth_user
+
+
+@pytest.fixture
+def week(actions: Actions, activated_user: User) -> Week:
+    week = Week(name='User week')
+    actions.user.create_week(activated_user, week)
+
+    return week
