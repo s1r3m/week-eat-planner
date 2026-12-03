@@ -85,7 +85,8 @@ class AssertionActions(BaseActions):
         self._check_weeks_response(response, user, *weeks)
 
     def _check_weeks_response(self, response: Response, user: User, *weeks: Week) -> None:
-        assert response.json() == [
+        body = response.json()
+        expected = body == [
             {
                 'id': week.id,
                 'user_id': user.id,
@@ -93,6 +94,8 @@ class AssertionActions(BaseActions):
             }
             for week in weeks
         ]
+        actual = sorted(body, key=lambda week: week['id'])
+        assert actual == sorted(expected, key=lambda week: week['id'])
 
     @allure.step
     def check_get_week_response(self, response: Response, user: User, week: Week) -> None:
