@@ -7,7 +7,7 @@ from wep_qa.qa_models import Week
 
 def test_get_week__user_week__week_in_response(actions, activated_user, week):
     response = actions.user.get_week(activated_user, week)
-    actions.assertion.check_get_week_response(response, activated_user, week)
+    actions.assertion.check_get_week_response(response, week)
 
 
 def test_get_week__no_session_private_week__error_response(actions, user, week):
@@ -33,7 +33,7 @@ def test_get_week__private_week_no_auth__error_response(actions, week, user):
 
 def test_get_week__no_week__error_raised(actions, activated_user):
     missing_id = 'missing_id'
-    missing_week = Week(id=missing_id, name='no week')
+    missing_week = Week(id=missing_id, user=activated_user)
 
     with pytest.raises(UnexpectedStatusCodeError) as exc:
         actions.user.get_week(activated_user, missing_week)

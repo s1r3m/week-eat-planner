@@ -68,28 +68,29 @@ class AssertionActions(BaseActions):
         }
 
     @allure.step
-    def check_create_week_response(self, response: Response, user: User, week: Week) -> None:
+    def check_create_week_response(self, response: Response, week: Week) -> None:
+        assert week.id, f'week {week.name} was not created'
         assert response.json() == {
             'id': week.id,
-            'user_id': user.id,
+            'user_id': week.user.id,
             'name': week.name,
         }
 
     @allure.step
     def check_user_weeks(self, user: User) -> None:
         response = self._clients.api.get_weeks(user.session)
-        self._check_weeks_response(response, user, *user.weeks)
+        self._check_weeks_response(response, *user.weeks)
 
     @allure.step
-    def check_weeks_response(self, response: Response, user: User, *weeks: Week) -> None:
-        self._check_weeks_response(response, user, *weeks)
+    def check_weeks_response(self, response: Response, *weeks: Week) -> None:
+        self._check_weeks_response(response, *weeks)
 
-    def _check_weeks_response(self, response: Response, user: User, *weeks: Week) -> None:
+    def _check_weeks_response(self, response: Response, *weeks: Week) -> None:
         body = response.json()
         expected = [
             {
                 'id': week.id,
-                'user_id': user.id,
+                'user_id': week.user.id,
                 'name': week.name,
             }
             for week in weeks
@@ -98,7 +99,7 @@ class AssertionActions(BaseActions):
         assert actual == sorted(expected, key=lambda week: week['id'] or '')  # Thanks, mypy
 
     @allure.step
-    def check_get_week_response(self, response: Response, user: User, week: Week) -> None:
+    def check_get_week_response(self, response: Response, week: Week) -> None:
         expected_body = response.json()
         week_days = expected_body.pop('week_days')
         assert len(week_days) == WEEK_DAYS_COUNT
@@ -106,7 +107,7 @@ class AssertionActions(BaseActions):
             assert len(day['slots']) == MEALS_PER_DAY_COUNT
         assert expected_body == {
             'id': week.id,
-            'user_id': user.id,
+            'user_id': week.user.id,
             'name': week.name,
         }
 

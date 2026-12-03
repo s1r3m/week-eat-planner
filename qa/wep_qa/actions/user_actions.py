@@ -17,8 +17,10 @@ class UserActions(BaseActions):
         response = self._clients.api.post_register(email=user.email, password=user.password, username=user.username)
         body = response.json()
         user.id = body['id']
+        assert user.id, 'User was not assigned an id!'
 
         self._repo.users.add(user)
+
         return response
 
     @allure.step
@@ -30,6 +32,7 @@ class UserActions(BaseActions):
             raise ValueError(f'No session in response: {headers}')
 
         user.session = session
+
         return response
 
     @allure.step
@@ -58,7 +61,9 @@ class UserActions(BaseActions):
 
         body = response.json()
         week.id = body['id']
+        assert week.id, 'Week was not assigned an id!'
         user.weeks.append(week)
+
         return response
 
     @allure.step

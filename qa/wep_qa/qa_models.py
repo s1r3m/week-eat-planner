@@ -6,6 +6,7 @@ from wep_qa.utils import get_unique_number
 
 @dataclass(slots=True)
 class Week:
+    user: User
     id: str | None = None
     name: str = field(default_factory=lambda: f'Week_{get_unique_number()}')
     meal_slots: list = field(default_factory=list)

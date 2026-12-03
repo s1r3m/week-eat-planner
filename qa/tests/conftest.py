@@ -68,7 +68,7 @@ def auth_user_2(actions: Actions, created_user_2: User) -> User:
 
 @pytest.fixture
 def week(actions: Actions, activated_user: User) -> Week:
-    week = Week(name='User week')
+    week = Week(user=activated_user)
     actions.user.create_week(activated_user, week)
 
     return week
@@ -76,7 +76,7 @@ def week(actions: Actions, activated_user: User) -> Week:
 
 @pytest.fixture
 def week_2(actions: Actions, activated_user: User) -> Week:
-    week = Week(name='User week 2')
+    week = Week(user=activated_user)
     actions.user.create_week(activated_user, week)
 
     return week
@@ -84,7 +84,7 @@ def week_2(actions: Actions, activated_user: User) -> Week:
 
 @pytest.fixture
 def user_2_week(actions: Actions, auth_user_2: User) -> Week:
-    week = Week(name='User 2 week')
+    week = Week(user=auth_user_2)
     actions.user.create_week(auth_user_2, week)
 
     return week

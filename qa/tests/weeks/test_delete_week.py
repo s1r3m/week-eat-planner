@@ -14,7 +14,7 @@ def test_delete_week__created_week__week_deleted(actions, activated_user, week):
 
 def test_delete_week__no_week__error_raised(actions, activated_user):
     missing_id = 'missing_id'
-    missing_week = Week(id=missing_id, name='no week')
+    missing_week = Week(id=missing_id, user=activated_user)
 
     with pytest.raises(UnexpectedStatusCodeError) as exc:
         actions.user.delete_week(activated_user, missing_week)
