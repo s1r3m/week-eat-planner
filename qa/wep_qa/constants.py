@@ -6,6 +6,9 @@ EMAIL = 'user@wep.com'
 PASSWORD = 'S3cr3tPa$$'
 AUTH_SESSION = 'wep_session'
 
+WEEK_DAYS_COUNT = 7
+MEALS_PER_DAY_COUNT = 4
+
 
 @dataclass
 class ErrorData:
@@ -19,6 +22,12 @@ class Error(ErrorData, Enum):
     BAD_CREDENTIALS = HTTPStatus.UNAUTHORIZED, 'Could not validate credentials'
     EMAIL_IS_TAKEN = HTTPStatus.CONFLICT, 'User already exists'
     NO_SESSION_IN_REQUEST = HTTPStatus.UNAUTHORIZED, 'No session token in request'
+    WEEK_EMPTY_NAME = HTTPStatus.CONFLICT, 'Name must be provided'
+    WEEK_FORBIDDEN_TPL = HTTPStatus.FORBIDDEN, 'Week {} forbidden'
+    WEEK_NOT_FOUND_TPL = HTTPStatus.CONFLICT, 'Week {} not found'
+
+    def fill(self, *args: str) -> ErrorData:
+        return ErrorData(code=self.code, detail=self.detail.format(*args))
 
 
 class Header(StrEnum):

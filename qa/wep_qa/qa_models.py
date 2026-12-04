@@ -1,6 +1,15 @@
 from dataclasses import dataclass, field
 
 from wep_qa.constants import PASSWORD
+from wep_qa.utils import get_unique_number
+
+
+@dataclass(slots=True)
+class Week:
+    user: User
+    id: str | None = None
+    name: str = field(default_factory=lambda: f'Week_{get_unique_number()}')
+    meal_slots: list = field(default_factory=list)
 
 
 @dataclass(slots=True)
@@ -12,6 +21,7 @@ class User:
     session: str = ''
     password: str = PASSWORD
     id: str | None = None
+    weeks: list[Week] = field(default_factory=list)
 
     def __hash__(self) -> int:
         return hash(id)

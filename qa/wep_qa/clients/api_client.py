@@ -90,6 +90,9 @@ class WepApiClient(BaseApiClient):
     AUTH_SIGNUP = '/api/auth/signup'
     AUTH_VERIFY = '/api/auth/verify'
 
+    WEEKS = '/api/weeks'
+    WEEK_TPL = '/api/weeks/{}'
+
     USER = '/api/user'
 
     @allure.step
@@ -148,4 +151,41 @@ class WepApiClient(BaseApiClient):
             url=self.AUTH_RESEND,
             cookies={AUTH_SESSION: session or ''},
             expected_status_code=HTTPStatus.CREATED,
+        )
+
+    @allure.step
+    def post_weeks(self, name: str, session: str) -> Response:
+        return self._call(
+            method=HTTPMethod.POST,
+            url=self.WEEKS,
+            cookies={AUTH_SESSION: session or ''},
+            json={'name': name},
+            expected_status_code=HTTPStatus.CREATED,
+        )
+
+    @allure.step
+    def get_weeks(self, session: str) -> Response:
+        return self._call(
+            method=HTTPMethod.GET,
+            url=self.WEEKS,
+            cookies={AUTH_SESSION: session or ''},
+            expected_status_code=HTTPStatus.OK,
+        )
+
+    @allure.step
+    def get_week(self, session: str, week_id: str) -> Response:
+        return self._call(
+            method=HTTPMethod.GET,
+            url=self.WEEK_TPL.format(week_id),
+            cookies={AUTH_SESSION: session or ''},
+            expected_status_code=HTTPStatus.OK,
+        )
+
+    @allure.step
+    def delete_week(self, session: str, week_id: str) -> Response:
+        return self._call(
+            method=HTTPMethod.DELETE,
+            url=self.WEEK_TPL.format(week_id),
+            cookies={AUTH_SESSION: session or ''},
+            expected_status_code=HTTPStatus.NO_CONTENT,
         )
