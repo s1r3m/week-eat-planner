@@ -1,0 +1,1 @@
+2026-12-04 06:16:04.358 +00:00 | ERROR    | wep_qa.clients.api_client:_call:60 - Unexpected status code: 403, expected: 200: {"detail":"Week 01a23fb2-1174-74cc-a82a-29f3b1d5b92a forbidden"}

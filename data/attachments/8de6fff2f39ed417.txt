@@ -1,0 +1,4 @@
+POST http://localhost:81/api/auth/logout
+Headers:
+{'host': 'localhost:81', 'content-length': '0', 'accept': '*/*', 'accept-encoding': 'gzip, deflate', 'connection': 'keep-alive', 'user-agent': 'python-httpx/0.28.1', 'cookie': 'wep_session=c7m5mwjvYzMFPleBgeG97aggkbdL2TpozEj7Djp_4Dk; wep_session=c7m5mwjvYzMFPleBgeG97aggkbdL2TpozEj7Djp_4Dk'}
+Body:

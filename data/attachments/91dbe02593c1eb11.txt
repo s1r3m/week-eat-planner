@@ -1,5 +1,0 @@
-Status: 201
-Headers:
-{'server': 'nginx/1.31.10', 'date': 'Wed, 02 Dec 2026 20:39:05 GMT', 'content-type': 'application/json', 'content-length': '20', 'connection': 'keep-alive', 'vary': 'Origin'}
-Body:
-{"status":"success"}

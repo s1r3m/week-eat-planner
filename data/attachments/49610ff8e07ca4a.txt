@@ -1,1 +1,0 @@
-2026-12-02 20:39:06.274 +00:00 | ERROR    | wep_qa.clients.api_client:_call:60 - Unexpected status code: 409, expected: 201: {"detail":"User already exists"}

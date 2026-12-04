@@ -1,0 +1,5 @@
+Status: 201
+Headers:
+{'server': 'nginx/1.31.10', 'date': 'Fri, 04 Dec 2026 06:16:04 GMT', 'content-type': 'application/json', 'content-length': '110', 'connection': 'keep-alive', 'vary': 'Origin'}
+Body:
+{"id":"01a23fb2-10a8-7629-8be3-3e410b4cca1d","user_id":"01a23fb2-104c-7794-ac12-44ee9d54bbda","name":"Week_7"}
