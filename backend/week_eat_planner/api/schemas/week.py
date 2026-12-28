@@ -5,7 +5,7 @@ from typing import Any
 from pydantic import BaseModel, ConfigDict, model_validator
 
 from week_eat_planner.api.schemas.common import OwnerId, RecordId
-from week_eat_planner.api.schemas.meal_slot import MealSlotRead
+from week_eat_planner.api.schemas.meal_slot import MealSlotMinimal, MealSlotRead
 from week_eat_planner.db.models import DayOfWeek, Week
 
 
@@ -33,6 +33,8 @@ class WeekUpdate(WeekBase):
 
 class WeekReadMinimal(WeekBase, OwnerId, RecordId):
     """Schema for a minimal representation of a week."""
+
+    slots: list[MealSlotMinimal]
 
     model_config = ConfigDict(from_attributes=True)
 

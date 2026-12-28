@@ -1,6 +1,7 @@
 """Schemas for reading meal slots and assigning or clearing their recipes."""
 
 from typing import TYPE_CHECKING
+from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict
 
@@ -49,3 +50,9 @@ class MealSlotRead(MealSlotId):
     day_of_week: DayOfWeek
     meal_type: MealType
     recipe: RecipeReadMinimal | None = None
+
+
+class MealSlotMinimal(MealSlotId):
+    day_of_week: DayOfWeek
+    meal_type: MealType
+    recipe_id: UUID | None
