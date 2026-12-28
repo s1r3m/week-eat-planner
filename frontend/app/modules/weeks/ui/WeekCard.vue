@@ -81,7 +81,7 @@
 		gap: var(--space-4);
 		padding: var(--space-2);
 		border: 1px solid var(--border);
-		border-radius: var(--radius-md);
+		border-radius: var(--radius-lg);
 		background-color: var(--bg-elevated);
 	}
 

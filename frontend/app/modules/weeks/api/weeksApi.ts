@@ -46,6 +46,7 @@ export const createWeekMutation = defineMutation(() => {
 				id: crypto.randomUUID(),
 				user_id: user.id,
 				name: body.name,
+				meal_slots: [],
 			}
 			queryCache.setQueryData(WEEKS_KEY.all(), (weeks: WeekPreview[] = []) => [
 				...weeks,
