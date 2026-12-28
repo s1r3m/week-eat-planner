@@ -53,6 +53,8 @@ class MealSlotRead(MealSlotId):
 
 
 class MealSlotMinimal(MealSlotId):
+    """Meal slots schema for minimal representation of MealSlot."""
+
     day_of_week: DayOfWeek
     meal_type: MealType
     recipe_id: UUID | None

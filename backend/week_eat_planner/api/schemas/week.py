@@ -34,7 +34,7 @@ class WeekUpdate(WeekBase):
 class WeekReadMinimal(WeekBase, OwnerId, RecordId):
     """Schema for a minimal representation of a week."""
 
-    slots: list[MealSlotMinimal]
+    meal_slots: list[MealSlotMinimal]
 
     model_config = ConfigDict(from_attributes=True)
 
@@ -51,7 +51,7 @@ class WeekDayRead(BaseModel):
     slots: list[MealSlotRead]
 
 
-class WeekRead(WeekReadMinimal):
+class WeekRead(WeekBase, OwnerId, RecordId):
     """Schema for a detailed representation of a week, including meal slots.
 
     Attributes:
