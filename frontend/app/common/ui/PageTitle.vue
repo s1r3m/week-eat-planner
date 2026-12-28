@@ -1,6 +1,6 @@
 <script setup lang="ts">
 	defineProps<{
-		hint: string
+		hint?: string
 		name: string
 	}>()
 </script>
@@ -10,7 +10,10 @@
 		<div class="page-title__header">
 			<h2 class="page-title__name">{{ name }}</h2>
 
-			<p class="page-title__hint">
+			<p
+				v-if="hint"
+				class="page-title__hint"
+			>
 				{{ hint }}
 			</p>
 		</div>
