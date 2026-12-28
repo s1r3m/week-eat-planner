@@ -8,7 +8,7 @@ import SlotCard from '@/modules/weeks/ui/SlotCard.vue'
 import SlotGrid from '@/modules/weeks/ui/SlotGrid.vue'
 
 import { mountComposable } from '../helpers/composable'
-import { week } from '../helpers/fixtures'
+import { weekFull } from '../helpers/fixtures'
 import { uiStubs } from '../helpers/ui'
 
 const slot = (
@@ -59,7 +59,7 @@ it('sorts each day into meal order without modifying the API data', () => {
 	const { wrapper } = mountComposable(() => null, {
 		render: () =>
 			h(SlotGrid, {
-				week: { ...week(), week_days: [{ name: 'MONDAY', slots }] },
+				week: { ...weekFull(), week_days: [{ name: 'MONDAY', slots }] },
 			}),
 		stubs: uiStubs,
 	})

@@ -1,3 +1,4 @@
+from collections.abc import Callable
 from http import HTTPMethod, HTTPStatus
 
 import allure
@@ -14,14 +15,16 @@ class UnexpectedStatusCodeError(HTTPStatusError):
 class BaseApiClient:
     """Base class for API clients."""
 
-    def __init__(self, base_url: str) -> None:
+    def __init__(self, base_url: str, *, wait_for_db_idle: Callable[[], None]) -> None:
         """Initialize the API client.
 
         Args:
             base_url (str): The base URL for the API.
+            wait_for_db_idle: Barrier for outstanding backend database transactions.
         """
         self.client = Client(base_url=base_url)
         self._base_url = base_url
+        self._wait_for_db_idle = wait_for_db_idle
 
     def _call(
         self,
@@ -55,6 +58,9 @@ class BaseApiClient:
 
         response = self.client.send(request)
         self._attach_response(response)
+        # The HTTP body can arrive before the backend finishes its transaction.
+        # Wait before another request or fixture teardown uses the same data.
+        self._wait_for_db_idle()
         if expected_status_code and response.status_code != expected_status_code:
             err_msg = f'Unexpected status code: {response.status_code}, expected: {expected_status_code}'
             logger.error(f'{err_msg}: {response.text}')

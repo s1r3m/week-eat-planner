@@ -1,7 +1,7 @@
 import { flushPromises } from '@vue/test-utils'
 import { assert, beforeEach, describe, expect, it, vi } from 'vitest'
 
-import type { WeekFull, WeekPreview } from '@/modules/weeks/types'
+import type { WeekPreview } from '@/modules/weeks/types'
 
 import { useGlobalToast } from '@/common/composables/useGlobalToast'
 import { AUTH_KEY } from '@/modules/auth/constants'
@@ -19,7 +19,7 @@ beforeEach(() => {
 })
 
 function setup(initial: undefined | WeekPreview[]) {
-	const response = Promise.withResolvers<WeekFull>()
+	const response = Promise.withResolvers<WeekPreview>()
 	const started = Promise.withResolvers<undefined>()
 	api.mockImplementation(() => {
 		started.resolve(undefined)
@@ -167,7 +167,7 @@ describe('createWeekMutation', () => {
 
 	it('cancels an older list response and reconciles with the post-mutation refetch', async () => {
 		const old = Promise.withResolvers<WeekPreview[]>()
-		const response = Promise.withResolvers<WeekFull>()
+		const response = Promise.withResolvers<WeekPreview>()
 		api.mockImplementation((path, options) =>
 			options?.method === 'POST'
 				? response.promise

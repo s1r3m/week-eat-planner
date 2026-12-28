@@ -6,6 +6,6 @@ from wep_qa.clients.proxy_client import WepProxyClient
 
 class Clients:
     def __init__(self) -> None:
-        self.api = WepApiClient(APP_URL)
-        self.mail = WepMailClient(MAIL_URL)
         self.proxy = WepProxyClient(PROXY_URL)
+        self.api = WepApiClient(APP_URL, wait_for_db_idle=self.proxy.wait_for_db_idle)
+        self.mail = WepMailClient(MAIL_URL)

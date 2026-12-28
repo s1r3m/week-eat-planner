@@ -23,6 +23,33 @@ def async_to_sync[**P, R](func: Callable[P, Coroutine[Any, Any, R]]) -> Callable
 
 
 @async_to_sync
+async def wait_for_db_idle(timeout_seconds: float = 5.0) -> None:
+    """Drain other transactions in the database dedicated to the serial QA suite."""
+    loop = asyncio.get_running_loop()
+    deadline = loop.time() + timeout_seconds
+    while True:
+        # Use a new transaction on every poll: PostgreSQL caches activity
+        # snapshots for the duration of a transaction.
+        async with db.session_maker() as session:
+            result = await session.execute(
+                text(
+                    'SELECT pid, state FROM pg_stat_activity '
+                    'WHERE datname = current_database() '
+                    "AND backend_type = 'client backend' "
+                    'AND pid <> pg_backend_pid() '
+                    'AND xact_start IS NOT NULL'
+                )
+            )
+            transactions = result.all()
+
+        if not transactions:
+            return
+        if loop.time() >= deadline:
+            raise TimeoutError(f'Backend transactions did not finish within {timeout_seconds}s: {transactions}')
+        await asyncio.sleep(0.01)
+
+
+@async_to_sync
 async def check_db_isolation() -> None:
     exclude_tables = ['alembic_version']
     tables = [

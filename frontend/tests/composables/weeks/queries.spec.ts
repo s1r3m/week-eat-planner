@@ -5,7 +5,7 @@ import { getWeekQuery, getWeeks } from '@/modules/weeks/api/weeksApi'
 import { WEEKS_KEY } from '@/modules/weeks/constants'
 
 import { mountComposable } from '../../helpers/composable'
-import { week } from '../../helpers/fixtures'
+import { week, weekFull } from '../../helpers/fixtures'
 
 const detailQuery = () => useQuery(getWeekQuery('one'))
 const listQuery = () => useQuery(getWeeks())
@@ -43,7 +43,9 @@ it('shares a list request and retains populated or empty data while refetching',
 })
 
 it('uses separate detail cache entries for each week', async () => {
-	api.mockImplementation(async (path: string) => week(path.split('/').at(-1)))
+	api.mockImplementation(async (path: string) =>
+		weekFull(path.split('/').at(-1)),
+	)
 	const { result, cache } = mountComposable(
 		() =>
 			[useQuery(getWeekQuery('one')), useQuery(getWeekQuery('two'))] as const,
@@ -51,8 +53,8 @@ it('uses separate detail cache entries for each week', async () => {
 	await flushPromises()
 	expect(api).toHaveBeenCalledWith('/weeks/one')
 	expect(api).toHaveBeenCalledWith('/weeks/two')
-	expect(cache.getQueryData(WEEKS_KEY.single('one'))).toEqual(week('one'))
-	expect(result[1].data.value).toEqual(week('two'))
+	expect(cache.getQueryData(WEEKS_KEY.single('one'))).toEqual(weekFull('one'))
+	expect(result[1].data.value).toEqual(weekFull('two'))
 })
 
 it.each([

@@ -11,7 +11,7 @@ import {
 import { WEEKS_KEY } from '@/modules/weeks/constants'
 
 import { mountComposable } from '../../helpers/composable'
-import { week } from '../../helpers/fixtures'
+import { week, weekFull } from '../../helpers/fixtures'
 
 const api = vi.fn()
 beforeEach(() => {
@@ -101,13 +101,13 @@ describe('deleteWeekMutation', () => {
 			{
 				seed: (cache) => {
 					cache.setQueryData(WEEKS_KEY.all(), [week()])
-					cache.setQueryData(WEEKS_KEY.single('week-1'), week())
+					cache.setQueryData(WEEKS_KEY.single('week-1'), weekFull())
 				},
 			},
 		)
 		await result.remove.mutateAsync('week-1')
 		expect(result.list.data.value).toEqual([])
-		expect(result.detail.data.value).toEqual(week())
+		expect(result.detail.data.value).toEqual(weekFull())
 		expect(api).toHaveBeenCalledExactlyOnceWith('/weeks/week-1', {
 			method: 'DELETE',
 		})

@@ -36,7 +36,7 @@
 	}
 
 	.auth-card__description {
-		color: var(--text-toned);
+		color: var(--text-muted);
 		text-align: center;
 	}
 </style>

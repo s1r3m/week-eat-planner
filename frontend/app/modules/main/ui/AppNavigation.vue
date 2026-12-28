@@ -112,13 +112,13 @@
 		gap: var(--space-2);
 
 		&:hover {
-			background-color: var(--bg-green-hover);
+			background-color: var(--bg-navigation-hover);
 			color: var(--brand-primary);
 		}
 	}
 
 	.nav__link.router-link-active {
-		background-color: var(--bg-green-active);
+		background-color: var(--bg-navigation-active);
 		color: var(--brand-primary);
 	}
 

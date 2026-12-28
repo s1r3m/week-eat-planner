@@ -30,6 +30,7 @@
 		<PageTitle
 			v-if="week"
 			:name="week.name"
+			hint="Your weekly plan. Assign recipes to the slots or add a note."
 		>
 			<template
 				v-if="user"
@@ -81,6 +82,12 @@
 </template>
 
 <style scoped>
+	.page-container {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-4);
+	}
+
 	@media (--mobile) {
 		.page-title__button-label {
 			display: none;

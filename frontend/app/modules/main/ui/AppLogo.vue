@@ -54,7 +54,9 @@
 			max-width var(--duration-base) ease;
 		opacity: 1;
 		color: var(--brand-primary);
-		font-size: var(--text-20);
+		font-size: var(--text-16);
+		font-weight: 700;
+		line-height: 1.25;
 		white-space: nowrap;
 	}
 

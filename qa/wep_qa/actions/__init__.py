@@ -13,6 +13,8 @@ class Actions:
         self.user = UserActions(self._clients, self._repo)
 
     def cleanup(self) -> None:
+        # A request that timed out can still be writing to the database.
+        self._clients.proxy.wait_for_db_idle()
         for user in self._repo.users:
             assert user.id, 'User was not craeted properly'
             self._clients.proxy.delete_user(user_id=user.id)
