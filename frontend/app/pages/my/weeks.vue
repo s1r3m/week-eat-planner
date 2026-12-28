@@ -58,7 +58,10 @@
 			</template>
 		</PageTitle>
 
-		<div class="legend">
+		<div
+			v-if="weeks?.length !== 0"
+			class="legend"
+		>
 			<div
 				v-for="item in SLOT_COVER"
 				:key="item.id"
