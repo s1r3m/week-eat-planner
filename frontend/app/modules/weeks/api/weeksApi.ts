@@ -1,5 +1,3 @@
-/* eslint-disable camelcase */
-
 import type {
 	WeekCreatePayload,
 	WeekFull,
@@ -9,6 +7,7 @@ import type {
 import { useGlobalToast } from '@/common/composables/useGlobalToast'
 import { useAuth } from '@/modules/auth/composables/useAuth'
 import { WEEKS_KEY } from '@/modules/weeks/constants'
+import { createOptimisticWeek } from '@/modules/weeks/utils'
 
 export const getWeeks = defineQueryOptions(() => {
 	const { $api } = useNuxtApp()
@@ -42,12 +41,7 @@ export const createWeekMutation = defineMutation(() => {
 			if (!user) throw new Error('User must be defined at this stage!')
 
 			queryCache.cancelQueries({ key: WEEKS_KEY.all() })
-			const temporaryWeek: WeekPreview = {
-				id: crypto.randomUUID(),
-				user_id: user.id,
-				name: body.name,
-				meal_slots: [],
-			}
+			const temporaryWeek = createOptimisticWeek(body.name, user.id)
 			queryCache.setQueryData(WEEKS_KEY.all(), (weeks: WeekPreview[] = []) => [
 				...weeks,
 				temporaryWeek,

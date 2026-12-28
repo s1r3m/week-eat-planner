@@ -1,4 +1,4 @@
-import type { MealDayType } from '@/modules/weeks/types'
+import type { MealDayType, MealType } from '@/modules/weeks/types'
 
 export const WEEKS_KEY = {
 	all: () => [...WEEKS_KEY.root(), 'all'],
@@ -15,3 +15,10 @@ export const DAYS = [
 	'SATURDAY',
 	'SUNDAY',
 ] satisfies MealDayType[]
+
+export const MEAL_TYPES = [
+	'BREAKFAST',
+	'LUNCH',
+	'DINNER',
+	'SNACK',
+] satisfies MealType[]

@@ -39,6 +39,7 @@
 		font-size: var(--text-24);
 		font-weight: 700;
 		line-height: 1.2;
+		text-transform: capitalize;
 	}
 
 	.page-title__hint {
