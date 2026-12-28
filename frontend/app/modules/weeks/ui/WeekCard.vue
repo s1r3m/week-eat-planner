@@ -1,18 +1,74 @@
 <script setup lang="ts">
 	import type { WeekPreview } from '@/modules/weeks/types'
 
-	defineProps<{
+	import BaseButton from '@/common/ui/BaseButton.vue'
+	import { DAYS } from '@/modules/weeks/constants'
+
+	const props = defineProps<{
 		week: WeekPreview
 	}>()
+
+	const slotCount = computed(() => props.week.meal_slots.length)
+	const filled = computed(
+		() => props.week.meal_slots.filter((s) => s.recipe_id !== null).length,
+	)
+	const notesCount = computed(
+		() => props.week.meal_slots.filter((s) => s.recipe_id).length, // TODO: use notes after implemented
+	)
 </script>
 
 <template>
 	<NuxtLink :to="{ name: 'weeks-id', params: { id: week.id } }">
 		<div class="week-card">
-			<div class="week-card__content">
-				<div class="week-card__bg"></div>
+			<div class="week-card__header">
+				<h3 class="week-card__header-title">{{ week.name }}</h3>
 
-				<h2 class="week-card__name">{{ week.name }}</h2>
+				<BaseButton
+					variant="icon"
+					disabled
+				>
+					<Icon name="lucide:ellipsis" />
+				</BaseButton>
+			</div>
+
+			<div class="week-card__preview">
+				<div
+					v-for="day in DAYS"
+					:key="day"
+					class="week-card__preview-header"
+				>
+					{{ day[0] }}
+				</div>
+
+				<div
+					v-for="slot in week.meal_slots"
+					:key="slot.id"
+					class="week-card__preview-slot"
+					:class="{ 'week-card__preview-slot--filled': slot.recipe_id }"
+				></div>
+			</div>
+
+			<div class="week-card__state">
+				<div class="week-card__state-progress">
+					<div
+						class="week-card__state-progress-value"
+						:style="{ width: `${(filled / slotCount) * 100}%` }"
+					></div>
+				</div>
+
+				<div class="week-card__state-description">
+					<p class="week-card__state-counter">
+						<span>{{ filled }}</span>
+						/
+						<span>{{ slotCount }}</span>
+						planned
+					</p>
+
+					<p class="week-card__state-notes">
+						<span>{{ notesCount }}</span>
+						notes
+					</p>
+				</div>
 			</div>
 		</div>
 	</NuxtLink>
@@ -20,35 +76,87 @@
 
 <style scoped>
 	.week-card {
-		display: grid;
-		isolation: isolate;
-	}
-
-	.week-card__content {
-		display: grid;
-		grid-area: 1 / 1;
-		width: 100%;
-		height: 15rem;
-		overflow: hidden;
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-4);
+		padding: var(--space-2);
 		border: 1px solid var(--border);
 		border-radius: var(--radius-md);
 		background-color: var(--bg-elevated);
-		cursor: pointer;
-		isolation: isolate;
 	}
 
-	.week-card__bg {
-		grid-area: 1 / 1;
+	.week-card__header {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		color: var(--text-muted);
+	}
+
+	.week-card__header-title {
+		color: var(--text);
+		font-size: var(--text-20);
+		font-weight: 700;
+		line-height: 1.2;
+		text-transform: capitalize;
+	}
+
+	.week-card__preview {
+		display: grid;
+		grid-template-columns: repeat(7, minmax(0, 1fr));
+		gap: var(--space-2);
+	}
+
+	.week-card__preview-header {
 		width: 100%;
-		background: color-mix(in oklab, var(--brand-primary) 30%, var(--bg));
+		height: 1rem;
+		text-align: center;
 	}
 
-	.week-card__name {
-		position: relative;
-		grid-area: 1 / 1;
-		align-self: end;
-		padding: var(--space-2);
-		background: rgb(255 255 255 / 45%);
-		text-align: center;
+	.week-card__preview-slot {
+		width: 100%;
+		height: 1rem;
+		border: 1px solid var(--border);
+		border-radius: var(--radius-md);
+		background-color: var(--bg);
+	}
+
+	.week-card__preview-slot--filled {
+		background-color: var(--brand-primary);
+	}
+
+	.week-card__state {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-2);
+	}
+
+	.week-card__state-progress {
+		width: 100%;
+		height: var(--space-2);
+		border-radius: var(--radius-full);
+		background-color: var(--bg);
+	}
+
+	.week-card__state-progress-value {
+		height: 100%;
+		border-radius: inherit;
+		background-color: var(--brand-primary);
+	}
+
+	.week-card__state-description {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+	}
+
+	.week-card__state-counter {
+		color: var(--text);
+		font-size: var(--text-14);
+		font-weight: 700;
+		line-height: 1.2;
+	}
+
+	.week-card__state-notes {
+		color: var(--text-muted);
 	}
 </style>
