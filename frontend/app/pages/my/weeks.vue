@@ -59,7 +59,7 @@
 		</PageTitle>
 
 		<div
-			v-if="weeks?.length !== 0"
+			v-if="weeks?.length"
 			class="legend"
 		>
 			<div
