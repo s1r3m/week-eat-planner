@@ -3,7 +3,7 @@ from httpx import Response
 from pytest import ExceptionInfo
 
 from wep_qa.actions.base_actions import BaseActions
-from wep_qa.constants import AUTH_SESSION, MEALS_PER_DAY_COUNT, WEEK_DAYS_COUNT, Error, Header
+from wep_qa.constants import AUTH_SESSION, DayOfWeek, Error, Header, MealType
 from wep_qa.qa_models import User, Week
 from wep_qa.utils import parse_response_header
 
@@ -74,6 +74,15 @@ class AssertionActions(BaseActions):
             'id': week.id,
             'user_id': week.user.id,
             'name': week.name,
+            'meal_slots': [
+                {
+                    'id': slot.id,
+                    'day_of_week': slot.day_of_week,
+                    'meal_type': slot.meal_type,
+                    'recipe_id': slot.recipe_id,
+                }
+                for slot in week.meal_slots
+            ],
         }
 
     @allure.step
@@ -92,6 +101,15 @@ class AssertionActions(BaseActions):
                 'id': week.id,
                 'user_id': week.user.id,
                 'name': week.name,
+                'meal_slots': [
+                    {
+                        'id': slot.id,
+                        'day_of_week': slot.day_of_week,
+                        'meal_type': slot.meal_type,
+                        'recipe_id': slot.recipe_id,
+                    }
+                    for slot in week.meal_slots
+                ],
             }
             for week in weeks
         ]
@@ -102,9 +120,19 @@ class AssertionActions(BaseActions):
     def check_get_week_response(self, response: Response, week: Week) -> None:
         expected_body = response.json()
         week_days = expected_body.pop('week_days')
-        assert len(week_days) == WEEK_DAYS_COUNT
+        assert len(week_days) == len(DayOfWeek)
         for day in week_days:
-            assert len(day['slots']) == MEALS_PER_DAY_COUNT
+            assert len(day['slots']) == len(MealType)
+            assert day['slots'] == [
+                {
+                    'id': slot.id,
+                    'day_of_week': slot.day_of_week,
+                    'meal_type': slot.meal_type,
+                    'recipe': slot.recipe_id,  # TODO: fix when recipes are here
+                }
+                for slot in week.meal_slots
+                if slot.day_of_week == day['name']
+            ]
         assert expected_body == {
             'id': week.id,
             'user_id': week.user.id,

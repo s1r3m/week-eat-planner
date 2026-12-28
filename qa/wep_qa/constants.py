@@ -6,8 +6,22 @@ EMAIL = 'user@wep.com'
 PASSWORD = 'S3cr3tPa$$'
 AUTH_SESSION = 'wep_session'
 
-WEEK_DAYS_COUNT = 7
-MEALS_PER_DAY_COUNT = 4
+
+class DayOfWeek(StrEnum):
+    MONDAY = 'MONDAY'
+    TUESDAY = 'TUESDAY'
+    WEDNESDAY = 'WEDNESDAY'
+    THURSDAY = 'THURSDAY'
+    FRIDAY = 'FRIDAY'
+    SATURDAY = 'SATURDAY'
+    SUNDAY = 'SUNDAY'
+
+
+class MealType(StrEnum):
+    BREAKFAST = 'BREAKFAST'
+    LUNCH = 'LUNCH'
+    DINNER = 'DINNER'
+    SNACK = 'SNACK'
 
 
 @dataclass

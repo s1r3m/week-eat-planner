@@ -3,7 +3,7 @@ from httpx import Response
 
 from wep_qa.actions.base_actions import BaseActions
 from wep_qa.constants import AUTH_SESSION, Header
-from wep_qa.qa_models import User, Week
+from wep_qa.qa_models import MealSlot, User, Week
 from wep_qa.utils import parse_response_header
 
 
@@ -62,6 +62,7 @@ class UserActions(BaseActions):
         body = response.json()
         week.id = body['id']
         assert week.id, 'Week was not assigned an id!'
+        week.meal_slots = [MealSlot(**slot) for slot in body['meal_slots']]
         user.weeks.append(week)
 
         return response

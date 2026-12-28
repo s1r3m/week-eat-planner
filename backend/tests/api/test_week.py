@@ -7,6 +7,7 @@ from tests.test_security import PASSWORD
 from week_eat_planner.api.schemas import MealSlotAssign, WeekCreate, WeekRead, WeekReadMinimal
 from week_eat_planner.constants import AppUrl
 from week_eat_planner.db.models import Recipe, ShoppingList, Week
+from week_eat_planner.db.models.meal_slot import DayOfWeek, MealType
 from week_eat_planner.exceptions import (
     MealSlotAssignException,
     NoSessionTokenException,
@@ -41,6 +42,12 @@ async def test_create_week__with_auth__week_in_response(auth_client_for_created_
     body = response.json()
     assert response.status_code == status.HTTP_201_CREATED
     assert body.pop('id')
+    meal_slots = body.pop('meal_slots')
+    expected = {(day.value, meal_type.value) for day in DayOfWeek for meal_type in MealType}
+    assert len(meal_slots) == len(expected) == len(MealType) * len(DayOfWeek)
+    assert {(slot['day_of_week'], slot['meal_type']) for slot in meal_slots} == expected
+    assert all(slot['recipe_id'] is None for slot in meal_slots)
+    assert len({slot['id'] for slot in meal_slots}) == len(MealType) * len(DayOfWeek)
     assert body == {'name': WEEK_1_NAME, 'user_id': str(created_user.id)}
 
 
@@ -101,6 +108,12 @@ async def test_update_week__new_name__week_in_response(auth_client_for_created_u
 
     body = response.json()
     assert response.status_code == status.HTTP_200_OK
+    meal_slots = body.pop('meal_slots')
+    expected = {(day.value, meal_type.value) for day in DayOfWeek for meal_type in MealType}
+    assert len(meal_slots) == len(expected) == len(MealType) * len(DayOfWeek)
+    assert {(slot['day_of_week'], slot['meal_type']) for slot in meal_slots} == expected
+    assert all(slot['recipe_id'] is None for slot in meal_slots)
+    assert len({slot['id'] for slot in meal_slots}) == len(MealType) * len(DayOfWeek)
     assert body == {
         'id': str(created_week.id),
         'name': new_name,

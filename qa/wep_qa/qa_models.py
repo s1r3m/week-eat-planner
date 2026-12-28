@@ -1,7 +1,15 @@
 from dataclasses import dataclass, field
 
-from wep_qa.constants import PASSWORD
+from wep_qa.constants import PASSWORD, DayOfWeek, MealType
 from wep_qa.utils import get_unique_number
+
+
+@dataclass(slots=True)
+class MealSlot:
+    id: str
+    recipe_id: str | None
+    day_of_week: DayOfWeek
+    meal_type: MealType
 
 
 @dataclass(slots=True)
@@ -9,7 +17,7 @@ class Week:
     user: User
     id: str | None = None
     name: str = field(default_factory=lambda: f'Week_{get_unique_number()}')
-    meal_slots: list = field(default_factory=list)
+    meal_slots: list[MealSlot] = field(default_factory=list)
 
 
 @dataclass(slots=True)
