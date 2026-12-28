@@ -8,6 +8,7 @@
 		AlertDialogTitle,
 		VisuallyHidden,
 	} from 'reka-ui'
+	import { nextTick, ref } from 'vue'
 
 	defineProps<{
 		description: string
@@ -15,6 +16,16 @@
 		titleHidden?: boolean
 	}>()
 	const open = defineModel<boolean>({ default: false })
+	const returnTarget = ref<HTMLElement | null>(null)
+
+	const rememberFocus = () => {
+		returnTarget.value = document.activeElement as HTMLElement | null
+	}
+
+	const restoreFocus = async () => {
+		await nextTick()
+		if (!open.value) returnTarget.value?.focus({ preventScroll: true })
+	}
 </script>
 
 <template>
@@ -23,7 +34,11 @@
 			<AlertDialogPortal>
 				<AlertDialogOverlay class="alert-dialog__overlay" />
 
-				<AlertDialogContent class="alert-dialog__content">
+				<AlertDialogContent
+					class="alert-dialog__content"
+					@open-auto-focus="rememberFocus"
+					@close-auto-focus.prevent="restoreFocus"
+				>
 					<VisuallyHidden v-if="titleHidden">
 						<AlertDialogTitle>
 							{{ title }}
