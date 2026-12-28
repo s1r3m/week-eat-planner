@@ -128,7 +128,7 @@ db_drop_schema:
 be_lint: $(VENV_ACTIVATE)
 	ruff check $(BE_PATH) --config $(BE_PATH)/pyproject.toml
 	ruff format $(BE_PATH) --diff --config $(BE_PATH)/pyproject.toml
-	mypy --config-file $(BE_PATH)/pyproject.toml $(BE_PATH)
+	ty check --project $(BE_PATH)
 
 ## @Checks Run code formatter.
 be_style: $(VENV_ACTIVATE)
