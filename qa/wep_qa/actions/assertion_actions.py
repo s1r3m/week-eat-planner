@@ -3,7 +3,7 @@ from httpx import Response
 from pytest import ExceptionInfo
 
 from wep_qa.actions.base_actions import BaseActions
-from wep_qa.constants import AUTH_SESSION, Error, Header
+from wep_qa.constants import AUTH_SESSION, DayOfWeek, Error, Header, MealType
 from wep_qa.qa_models import User, Week
 from wep_qa.utils import parse_response_header
 
@@ -120,7 +120,9 @@ class AssertionActions(BaseActions):
     def check_get_week_response(self, response: Response, week: Week) -> None:
         expected_body = response.json()
         week_days = expected_body.pop('week_days')
+        assert len(week_days) == len(DayOfWeek)
         for day in week_days:
+            assert len(day['slots']) == len(MealType)
             assert day['slots'] == [
                 {
                     'id': slot.id,
