@@ -9,7 +9,7 @@ import { WEEKS_KEY } from '@/modules/weeks/constants'
 import WeekDetail from '@/pages/weeks/[id].vue'
 
 import { mountComposable } from '../helpers/composable'
-import { user, week } from '../helpers/fixtures'
+import { user, weekFull } from '../helpers/fixtures'
 import { uiStubs } from '../helpers/ui'
 
 const api = vi.fn()
@@ -20,7 +20,7 @@ beforeEach(() => {
 })
 
 it('loads the detail, shows owner controls, and passes the selected week to deletion confirmation', async () => {
-	const response = Promise.withResolvers<ReturnType<typeof week>>()
+	const response = Promise.withResolvers<ReturnType<typeof weekFull>>()
 	api.mockReturnValue(response.promise)
 	const { result, wrapper, cache } = mountComposable(useWeekDeleteDialog, {
 		render: () => h(WeekDetail),
@@ -28,7 +28,7 @@ it('loads the detail, shows owner controls, and passes the selected week to dele
 		seed: (cache) => cache.setQueryData(AUTH_KEY.user(), user),
 	})
 	expect(wrapper.get('.loading-state').text()).toContain('Loading weeks')
-	response.resolve(week())
+	response.resolve(weekFull())
 	await flushPromises()
 	expect(wrapper.get('h2').text()).toBe('Week one')
 	await wrapper.get('button[aria-label="Delete week"]').trigger('click')
@@ -38,13 +38,13 @@ it('loads the detail, shows owner controls, and passes the selected week to dele
 	await flushPromises()
 	expect(wrapper.find('button[aria-label="Delete week"]').exists()).toBe(false)
 	expect(wrapper.get('h2').text()).toBe('Week one')
-	expect(cache.getQueryData(WEEKS_KEY.single('week-1'))).toEqual(week())
+	expect(cache.getQueryData(WEEKS_KEY.single('week-1'))).toEqual(weekFull())
 })
 
 it('shows an initial error and retries the detail query', async () => {
 	api
 		.mockRejectedValueOnce(new Error('Not found'))
-		.mockResolvedValueOnce(week())
+		.mockResolvedValueOnce(weekFull())
 	const { wrapper } = mountComposable(() => null, {
 		render: () => h(WeekDetail),
 		stubs: { ...uiStubs, WeekDeleteDialog: true },

@@ -1,5 +1,11 @@
-import { AlertDialogRoot, DialogRoot, DropdownMenuContent } from 'reka-ui'
-import { expect, it } from 'vitest'
+import {
+	AlertDialogContent,
+	AlertDialogRoot,
+	DialogContent,
+	DialogRoot,
+	DropdownMenuContent,
+} from 'reka-ui'
+import { expect, it, vi } from 'vitest'
 import { h, nextTick, ref, toValue } from 'vue'
 
 import BaseAlertDialog from '@/common/ui/BaseAlertDialog.vue'
@@ -20,6 +26,61 @@ const stubs = {
 	DropdownMenuContent: { ...passthrough, props: ['align', 'sideOffset'] },
 	Icon: true,
 }
+
+it.each([
+	{ name: 'dialog', component: BaseDialog, content: DialogContent },
+	{
+		name: 'alert dialog',
+		component: BaseAlertDialog,
+		content: AlertDialogContent,
+	},
+])(
+	'restores $name focus after closing and skips restoration after reopening or losing the target',
+	async ({ component, content }) => {
+		const opener = document.createElement('button')
+		document.body.append(opener)
+		opener.focus()
+		const focus = vi.spyOn(opener, 'focus')
+		const open = ref(true)
+		try {
+			const { wrapper } = mountComposable(() => null, {
+				render: () =>
+					h(component, {
+						title: 'Confirmation',
+						description: 'Check the changes.',
+						modelValue: open.value,
+					}),
+				stubs,
+			})
+			const dialogContent = wrapper.getComponent(content)
+			dialogContent.vm.$emit('openAutoFocus', new Event('openAutoFocus'))
+			open.value = false
+			await nextTick()
+			const close = new Event('closeAutoFocus', { cancelable: true })
+			dialogContent.vm.$emit('closeAutoFocus', close)
+			await nextTick()
+			expect(close.defaultPrevented).toBe(true)
+			expect(focus).toHaveBeenCalledExactlyOnceWith({ preventScroll: true })
+
+			focus.mockClear()
+			dialogContent.vm.$emit('closeAutoFocus', new Event('closeAutoFocus'))
+			open.value = true
+			await nextTick()
+			await nextTick()
+			expect(focus).not.toHaveBeenCalled()
+
+			vi.spyOn(document, 'activeElement', 'get').mockReturnValue(null)
+			dialogContent.vm.$emit('openAutoFocus', new Event('openAutoFocus'))
+			open.value = false
+			await nextTick()
+			dialogContent.vm.$emit('closeAutoFocus', new Event('closeAutoFocus'))
+			await nextTick()
+			expect(focus).not.toHaveBeenCalled()
+		} finally {
+			opener.remove()
+		}
+	},
+)
 
 it.each([undefined, 'Helpful description'])(
 	'renders dialog content and an optional description: %s',

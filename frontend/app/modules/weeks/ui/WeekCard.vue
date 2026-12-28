@@ -13,12 +13,13 @@
 		edit: []
 	}>()
 
-	const slotCount = computed(() => props.week.meal_slots.length)
+	const slots = computed(() => props.week.meal_slots ?? [])
+	const slotCount = computed(() => slots.value.length)
 	const filled = computed(
-		() => props.week.meal_slots.filter((s) => s.recipe_id !== null).length,
+		() => slots.value.filter((s) => s.recipe_id !== null).length,
 	)
 	const notesCount = computed(
-		() => props.week.meal_slots.filter((s) => s.recipe_id).length, // TODO: use notes after implemented
+		() => slots.value.filter((s) => s.recipe_id).length, // TODO: use notes after implemented
 	)
 </script>
 
@@ -44,7 +45,7 @@
 				</div>
 
 				<div
-					v-for="slot in week.meal_slots"
+					v-for="slot in slots"
 					:key="slot.id"
 					class="week-card__preview-slot"
 					:class="{ 'week-card__preview-slot--filled': slot.recipe_id }"
@@ -55,7 +56,9 @@
 				<div class="week-card__state-progress">
 					<div
 						class="week-card__state-progress-value"
-						:style="{ width: `${(filled / slotCount) * 100}%` }"
+						:style="{
+							width: `${slotCount > 0 ? (filled / slotCount) * 100 : 0}%`,
+						}"
 					></div>
 				</div>
 
