@@ -3,17 +3,20 @@
 	import PageErrorState from '@/common/ui/PageErrorState.vue'
 	import PageLoadingState from '@/common/ui/PageLoadingState.vue'
 	import PageTitle from '@/common/ui/PageTitle.vue'
+	import { getWeeks } from '@/modules/weeks/api/weeksApi'
 	import { useWeekCreateDialog } from '@/modules/weeks/composables/useWeekCreateDialog'
+	import { useWeekDeleteDialog } from '@/modules/weeks/composables/useWeekDeleteDialog'
 	import WeekCreateDialog from '@/modules/weeks/ui/WeekCreateDialog.vue'
+	import WeekDeleteDialog from '@/modules/weeks/ui/WeekDeleteDialog.vue'
 	import WeekGrid from '@/modules/weeks/ui/WeekGrid.vue'
-	import { getWeeks } from '~/modules/weeks/api/weeksApi'
 
 	definePageMeta({
 		auth: 'required',
 	})
 
 	const { data: weeks, error, refresh } = useQuery(getWeeks())
-	const { open } = useWeekCreateDialog()
+	const { open: openCreate } = useWeekCreateDialog()
+	const { open: openDelete } = useWeekDeleteDialog()
 
 	const SLOT_COVER = [
 		{
@@ -43,7 +46,7 @@
 			<template #controls>
 				<BaseButton
 					aria-label="Create week"
-					@click="open"
+					@click="openCreate"
 				>
 					<Icon
 						name="lucide:plus"
@@ -85,9 +88,12 @@
 		<WeekGrid
 			v-else
 			:weeks="weeks"
+			@delete="openDelete"
 		/>
 
 		<WeekCreateDialog />
+
+		<WeekDeleteDialog />
 	</div>
 </template>
 
@@ -109,12 +115,11 @@
 		gap: var(--space-2);
 		color: var(--text-muted);
 		font-size: var(--text-12);
-		line-height: 1.16;
 	}
 
 	.legend__item-color {
-		width: 1rem;
-		height: 1rem;
+		width: var(--text-12);
+		height: var(--text-12);
 		border: 1px solid var(--border);
 		border-radius: var(--radius-sm);
 	}

@@ -1,11 +1,16 @@
 <script setup lang="ts">
 	import type { WeekPreview } from '@/modules/weeks/types'
 
-	import BaseButton from '@/common/ui/BaseButton.vue'
 	import { DAYS } from '@/modules/weeks/constants'
+	import WeekMenu from '@/modules/weeks/ui/WeekMenu.vue'
 
 	const props = defineProps<{
 		week: WeekPreview
+	}>()
+
+	defineEmits<{
+		delete: []
+		edit: []
 	}>()
 
 	const slotCount = computed(() => props.week.meal_slots.length)
@@ -23,12 +28,10 @@
 			<div class="week-card__header">
 				<h3 class="week-card__header-title">{{ week.name }}</h3>
 
-				<BaseButton
-					variant="icon"
-					disabled
-				>
-					<Icon name="lucide:ellipsis" />
-				</BaseButton>
+				<WeekMenu
+					@edit="$emit('edit')"
+					@delete="$emit('delete')"
+				/>
 			</div>
 
 			<div class="week-card__preview">

@@ -7,6 +7,11 @@
 	defineProps<{
 		weeks: WeekPreview[]
 	}>()
+
+	defineEmits<{
+		delete: [Pick<WeekPreview, 'id' | 'name'>]
+		edit: [string]
+	}>()
 </script>
 
 <template>
@@ -18,6 +23,8 @@
 			v-for="week in weeks"
 			:key="week.id"
 			:week="week"
+			@edit="$emit('edit', week.id)"
+			@delete="$emit('delete', { id: week.id, name: week.name })"
 		/>
 	</div>
 
