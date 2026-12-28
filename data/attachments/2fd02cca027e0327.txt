@@ -1,0 +1,5 @@
+POST http://localhost:81/api/weeks
+Headers:
+{'host': 'localhost:81', 'accept': '*/*', 'accept-encoding': 'gzip, deflate', 'connection': 'keep-alive', 'user-agent': 'python-httpx/0.28.1', 'cookie': 'wep_session=V5yHW6X-TFdFtRsdDYUqx8kWbDK6L5YU6sCOXw9IPWA; wep_session=V5yHW6X-TFdFtRsdDYUqx8kWbDK6L5YU6sCOXw9IPWA', 'content-length': '17', 'content-type': 'application/json'}
+Body:
+{"name":"Week_8"}
