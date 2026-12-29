@@ -46,7 +46,7 @@
 
 				<DialogContent
 					class="base-dialog__content"
-					:aria-describedby="description ? description : undefined"
+					v-bind="description ? {} : { 'aria-describedby': undefined }"
 					@open-auto-focus="rememberFocus"
 					@close-auto-focus.prevent="restoreFocus"
 				>

@@ -14,7 +14,7 @@
 		edit: []
 	}>()
 
-	const { filled, slots, slotCount, notesCount } = useWeekCard(props.week)
+	const { filled, slots, slotCount, notesCount } = useWeekCard(() => props.week)
 </script>
 
 <template>

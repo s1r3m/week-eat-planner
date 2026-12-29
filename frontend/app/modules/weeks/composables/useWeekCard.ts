@@ -1,7 +1,7 @@
 import type { WeekPreview } from '@/modules/weeks/types'
 
-export const useWeekCard = (week: WeekPreview) => {
-	const slots = computed(() => week.meal_slots ?? [])
+export const useWeekCard = (week: MaybeRefOrGetter<WeekPreview>) => {
+	const slots = computed(() => toValue(week).meal_slots ?? [])
 
 	const slotCount = computed(() => slots.value.length)
 	const filled = computed(

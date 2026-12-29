@@ -201,6 +201,9 @@ it.each([undefined, 'Helpful description'])(
 		expect(wrapper.find('.base-dialog__description').exists()).toBe(
 			!!description,
 		)
+		expect(
+			wrapper.get('.base-dialog__content').attributes('aria-describedby'),
+		).toBeUndefined()
 		wrapper.getComponent(DialogRoot).vm.$emit('update:open', false)
 		await nextTick()
 		expect(toValue(open)).toBe(false)
