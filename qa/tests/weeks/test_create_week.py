@@ -23,14 +23,13 @@ def test_create_week__same_name__week_created(actions, activated_user, week):
     actions.assertion.check_user_weeks(activated_user)
 
 
-@pytest.mark.xfail(reason='WEP-138')
 def test_create_week__empty_name__error_raised(actions, activated_user):
     bad_week = Week(user=activated_user, name='')
 
     with pytest.raises(UnexpectedStatusCodeError) as exc:
         actions.user.create_week(activated_user, bad_week)
 
-    actions.assertion.check_error_response(exc, Error.WEEK_EMPTY_NAME)
+    actions.assertion.check_validation_error_response(exc, Error.AT_LEAST_ONE_SYMBOL)
 
 
 def test_create_week__no_session__error_raied(actions, user):

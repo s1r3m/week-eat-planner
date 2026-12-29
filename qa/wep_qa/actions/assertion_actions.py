@@ -20,6 +20,13 @@ class AssertionActions(BaseActions):
         assert response.json() == {'detail': error.detail}
 
     @allure.step
+    def check_validation_error_response(self, exc: ExceptionInfo, error: Error) -> None:
+        response: Response = exc.value.response
+        assert response.status_code == error.code
+        body = response.json()
+        assert body['detail'][0]['msg'] == error.detail
+
+    @allure.step
     def check_register_user_response(self, response: Response, user: User) -> None:
         self._check_user_response(response, user)
 
