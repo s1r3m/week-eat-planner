@@ -1,5 +1,0 @@
-Status: 200
-Headers:
-{'server': 'nginx/1.31.11', 'date': 'Tue, 29 Dec 2026 11:55:28 GMT', 'content-type': 'application/json', 'content-length': '156', 'connection': 'keep-alive', 'set-cookie': 'wep_session=Z2AGhNNfX5HyKwcWMgeV_qoRhUPfZQ0zRcLt1assufc; HttpOnly; Max-Age=2592000; Path=/; SameSite=lax', 'vary': 'Origin'}
-Body:
-{"id":"01a2c1a7-c789-72a4-b752-765d28d8fb0b","email":"user_1@wep.com","is_email_verified":false,"username":"User 1","avatar_url":null,"oauth_provider":null}

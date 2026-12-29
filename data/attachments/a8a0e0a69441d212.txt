@@ -1,1 +1,0 @@
-2026-12-29 11:55:28.905 +00:00 | ERROR    | wep_qa.clients.api_client:_call:66 - Unexpected status code: 422, expected: 201: {"detail":[{"type":"string_too_short","loc":["body","name"],"msg":"String should have at least 1 character","input":"","ctx":{"min_length":1}}]}

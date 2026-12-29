@@ -1,0 +1,4 @@
+GET http://localhost:81/api/weeks/missing_id
+Headers:
+{'host': 'localhost:81', 'accept': '*/*', 'accept-encoding': 'gzip, deflate', 'connection': 'keep-alive', 'user-agent': 'python-httpx/0.28.1', 'cookie': 'wep_session=IE_F8R3YS1rE_jYVDU9A8-_k0daEXTG4k-7MgmGw468; wep_session=IE_F8R3YS1rE_jYVDU9A8-_k0daEXTG4k-7MgmGw468'}
+Body:
