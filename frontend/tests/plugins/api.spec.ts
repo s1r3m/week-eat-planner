@@ -15,7 +15,7 @@ it.each([
 	'configures the API client for the runtime',
 	async (server, internalUrl, expected) => {
 		if (server) process.env.SSR = '1'
-		else delete process.env.SSR
+		else process.env.SSR = ''
 		const api = mock()
 		const create = mock()
 		create.mockReturnValue(api)
