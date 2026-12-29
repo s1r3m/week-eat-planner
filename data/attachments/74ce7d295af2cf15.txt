@@ -1,0 +1,4 @@
+GET http://localhost:81/api/user
+Headers:
+{'host': 'localhost:81', 'accept': '*/*', 'accept-encoding': 'gzip, deflate', 'connection': 'keep-alive', 'user-agent': 'python-httpx/0.28.1', 'cookie': 'wep_session=LdWc-zsC6FLXT8ZiCL6VxMD2dkkmhpEaeEioim1dZbY; wep_session=LdWc-zsC6FLXT8ZiCL6VxMD2dkkmhpEaeEioim1dZbY'}
+Body:

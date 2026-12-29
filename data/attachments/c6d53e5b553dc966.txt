@@ -1,0 +1,4 @@
+DELETE http://localhost:81/api/weeks/01a2c236-b8bd-76e5-aa5a-def9c19ddba7
+Headers:
+{'host': 'localhost:81', 'accept': '*/*', 'accept-encoding': 'gzip, deflate', 'connection': 'keep-alive', 'user-agent': 'python-httpx/0.28.1', 'cookie': 'wep_session=TP8aOQ9HavmPin31KyKCNwvlrOm4HUc3C1RRkbanH28; wep_session=uw7e_-D51yeqlyORIqRhn5Do0A8K78Ou8vukTu9zoWc'}
+Body:

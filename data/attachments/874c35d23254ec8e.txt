@@ -1,0 +1,5 @@
+Status: 403
+Headers:
+{'server': 'nginx/1.31.11', 'date': 'Tue, 29 Dec 2026 14:31:35 GMT', 'content-type': 'application/json', 'content-length': '64', 'connection': 'keep-alive', 'vary': 'Origin'}
+Body:
+{"detail":"Week 01a2c236-b8bd-76e5-aa5a-def9c19ddba7 forbidden"}
