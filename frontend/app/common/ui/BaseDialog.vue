@@ -50,16 +50,20 @@
 					@open-auto-focus="rememberFocus"
 					@close-auto-focus.prevent="restoreFocus"
 				>
-					<DialogTitle class="base-dialog__title">{{ title }}</DialogTitle>
+					<div class="base-dialog__header">
+						<DialogTitle class="base-dialog__title">{{ title }}</DialogTitle>
 
-					<DialogDescription
-						v-if="description"
-						class="base-dialog__description"
-					>
-						{{ description }}
-					</DialogDescription>
+						<DialogDescription
+							v-if="description"
+							class="base-dialog__description"
+						>
+							{{ description }}
+						</DialogDescription>
+					</div>
 
 					<slot></slot>
+
+					<slot name="controls"></slot>
 				</DialogContent>
 			</DialogPortal>
 		</DialogRoot>

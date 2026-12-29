@@ -29,7 +29,7 @@
 		align-items: center;
 		justify-content: center;
 		padding: var(--space-2) var(--space-4);
-		gap: var(--space-4);
+		gap: var(--space-2);
 		transition: background-color var(--duration-fast) ease;
 		border: 1px solid transparent;
 		border-radius: var(--radius-xl);
