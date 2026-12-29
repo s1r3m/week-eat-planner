@@ -112,6 +112,8 @@ class AssertionActions(BaseActions):
 
     def _check_weeks_response(self, response: Response, *weeks: Week) -> None:
         body = response.json()
+        for week_body in body:
+            assert week_body.pop('created_at')
         expected = [
             {
                 'id': week.id,
