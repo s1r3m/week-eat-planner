@@ -76,6 +76,13 @@ class AssertionActions(BaseActions):
 
     @allure.step
     def check_create_week_response(self, response: Response, week: Week) -> None:
+        self._check_week_preview_response(response, week)
+
+    @allure.step
+    def check_edit_week_response(self, response: Response, week: Week) -> None:
+        self._check_week_preview_response(response, week)
+
+    def _check_week_preview_response(self, response: Response, week: Week) -> None:
         assert week.id, f'week {week.name} was not created'
         assert response.json() == {
             'id': week.id,

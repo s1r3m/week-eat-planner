@@ -82,3 +82,11 @@ class UserActions(BaseActions):
 
         user.weeks.remove(week)
         return response
+
+    @allure.step
+    def rename_week(self, user: User, week: Week, new_name: str) -> Response:
+        assert week.id, f'The week {week.name} was not created'
+        response = self._clients.api.patch_week(user.session, week_id=week.id, name=new_name)
+
+        week.name = new_name
+        return response
