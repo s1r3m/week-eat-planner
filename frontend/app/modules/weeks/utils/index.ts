@@ -6,16 +6,21 @@ import { DAYS, MEAL_TYPES } from '@/modules/weeks/constants'
 export const createOptimisticWeek = (
 	name: string,
 	userId: string,
-): WeekPreview => ({
-	id: crypto.randomUUID(),
-	user_id: userId,
-	name,
-	meal_slots: DAYS.flatMap((day) =>
-		MEAL_TYPES.map((mealType) => ({
-			id: crypto.randomUUID(),
-			day_of_week: day,
-			meal_type: mealType,
-			recipe_id: null,
-		})),
-	),
-})
+): WeekPreview => {
+	const createdAt = new Date()
+
+	return {
+		id: crypto.randomUUID(),
+		user_id: userId,
+		name,
+		created_at: createdAt.toISOString(),
+		meal_slots: DAYS.flatMap((day) =>
+			MEAL_TYPES.map((mealType) => ({
+				id: crypto.randomUUID(),
+				day_of_week: day,
+				meal_type: mealType,
+				recipe_id: null,
+			})),
+		),
+	}
+}

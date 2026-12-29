@@ -7,6 +7,7 @@
 	import { useWeekCreateDialog } from '@/modules/weeks/composables/useWeekCreateDialog'
 	import { useWeekDeleteDialog } from '@/modules/weeks/composables/useWeekDeleteDialog'
 	import { useWeekEditDialog } from '@/modules/weeks/composables/useWeekEditDialog'
+	import { SLOT_COVER } from '@/modules/weeks/constants'
 	import WeekCreateDialog from '@/modules/weeks/ui/WeekCreateDialog.vue'
 	import WeekDeleteDialog from '@/modules/weeks/ui/WeekDeleteDialog.vue'
 	import WeekEditDialog from '@/modules/weeks/ui/WeekEditDialog.vue'
@@ -21,23 +22,11 @@
 	const { open: openEdit } = useWeekEditDialog()
 	const { open: openDelete } = useWeekDeleteDialog()
 
-	const SLOT_COVER = [
-		{
-			id: 1,
-			text: 'Recipe',
-			type: 'recipe',
-		},
-		{
-			id: 2,
-			text: 'Note (e.g. Eat Out)',
-			type: 'note',
-		},
-		{
-			id: 3,
-			text: 'Empty',
-			type: 'empty',
-		},
-	]
+	const sortedWeeks = computed(() =>
+		weeks.value?.toSorted(
+			(a, b) => Date.parse(b.created_at) - Date.parse(a.created_at),
+		),
+	)
 </script>
 
 <template>
@@ -62,7 +51,7 @@
 		</PageTitle>
 
 		<div
-			v-if="weeks?.length"
+			v-if="sortedWeeks?.length"
 			class="legend"
 		>
 			<div
@@ -81,19 +70,19 @@
 
 		<PageErrorState
 			v-if="error"
-			name="weeks"
+			name="sortedWeeks"
 			:error="error"
 			@retry="refresh"
 		/>
 
 		<PageLoadingState
-			v-else-if="weeks === undefined"
+			v-else-if="sortedWeeks === undefined"
 			name="weeks"
 		/>
 
 		<WeekGrid
 			v-else
-			:weeks="weeks"
+			:weeks="sortedWeeks"
 			@delete="openDelete"
 			@edit="openEdit"
 		/>

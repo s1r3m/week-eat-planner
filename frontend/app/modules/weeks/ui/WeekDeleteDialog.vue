@@ -7,12 +7,17 @@
 	import { useWeekDeleteConfirmation } from '@/modules/weeks/composables/useWeekDeleteConfirmation'
 
 	const { confirm, isLoading, isOpen, week } = useWeekDeleteConfirmation()
+	const preservedName = ref(week.value?.name ?? '')
+
+	watch(week, (selectedWeek) => {
+		if (selectedWeek) preservedName.value = selectedWeek.name
+	})
 </script>
 
 <template>
 	<BaseDialog
 		v-model="isOpen"
-		:title="`Delete &quot;${week?.name}&quot;?`"
+		:title="`Delete &quot;${preservedName}&quot;?`"
 		description="Its grocery list is deleted too, and this can’t be undone. Your recipes stay in the library."
 	>
 		<template #controls>
