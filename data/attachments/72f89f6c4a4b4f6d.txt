@@ -1,0 +1,4 @@
+DELETE http://localhost:81/api/weeks/missing_id
+Headers:
+{'host': 'localhost:81', 'accept': '*/*', 'accept-encoding': 'gzip, deflate', 'connection': 'keep-alive', 'user-agent': 'python-httpx/0.28.1', 'cookie': 'wep_session=aoLoBZImn_f5YhQUzAwXWpOzxl_lDSK-IVFh5CsAxdo; wep_session=aoLoBZImn_f5YhQUzAwXWpOzxl_lDSK-IVFh5CsAxdo'}
+Body:
