@@ -1,3 +1,4 @@
+import pytest
 import pytest_asyncio
 from fastapi import status
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -51,8 +52,15 @@ async def test_create_week__with_auth__week_in_response(auth_client_for_created_
     assert body == {'name': WEEK_1_NAME, 'user_id': str(created_user.id)}
 
 
-async def test_create_week__empty_name__error_response(auth_client_for_created_user, created_user):
-    response = await auth_client_for_created_user.post(AppUrl.WEEKS, json={'name': ''})
+@pytest.mark.parametrize(
+    'name',
+    [
+        pytest.param('', id='empty_string'),
+        pytest.param(' ', id='spaces_only'),
+    ],
+)
+async def test_create_week__empty_name__error_response(auth_client_for_created_user, name):
+    response = await auth_client_for_created_user.post(AppUrl.WEEKS, json={'name': name})
 
     assert response.status_code == status.HTTP_422_UNPROCESSABLE_CONTENT
     assert response.json()['detail'][0]['msg'] == 'String should have at least 1 character'
