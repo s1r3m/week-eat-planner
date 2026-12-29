@@ -138,12 +138,10 @@ export const editWeekMutation = defineMutation(() => {
 		},
 		onError: (_error, _weekId, { previousWeek }) => {
 			if (previousWeek) {
-				queryCache.setQueryData(
-					WEEKS_KEY.all(),
-					(weeks: WeekPreview[] = []) =>
-						weeks.map((week) =>
-							week.id === previousWeek.id ? previousWeek : week,
-						),
+				queryCache.setQueryData(WEEKS_KEY.all(), (weeks: WeekPreview[] = []) =>
+					weeks.map((week) =>
+						week.id === previousWeek.id ? previousWeek : week,
+					),
 				)
 			}
 			show('Edit was unsuccessful', 'error')

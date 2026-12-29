@@ -52,7 +52,7 @@ interface EditOptions {
 	) => void
 	onMutate: (variables: IWeekEditVariables) => { previousWeek: WeekPreview }
 	onSettled: (
-		response: WeekPreview | null,
+		response: null | WeekPreview,
 		error: Error | null,
 		variables: IWeekEditVariables,
 	) => void
@@ -213,9 +213,9 @@ it('edits a week optimistically and restores the previous week on failure', asyn
 	})
 
 	edit.onError(new Error('offline'), variables, context)
-	expect(setQueryData.mock.calls[1]?.[1]([{ ...existing, name: 'New' }])).toEqual([
-		context.previousWeek,
-	])
+	expect(
+		setQueryData.mock.calls[1]?.[1]([{ ...existing, name: 'New' }]),
+	).toEqual([context.previousWeek])
 	edit.onError(new Error('missing context'), variables, {})
 	expect(useGlobalToast().toasts.value.map((toast) => toast.message)).toEqual([
 		'Edit was unsuccessful',
