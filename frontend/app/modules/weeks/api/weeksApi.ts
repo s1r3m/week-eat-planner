@@ -129,7 +129,10 @@ export const editWeekMutation = defineMutation(() => {
 				?.find((week) => week.id === weekId)
 			if (!previousWeek) throw new Error('Week to edit was not found.')
 
-			previousWeek.name = body.name
+			const optimisticWeek = { ...previousWeek, name: body.name }
+			queryCache.setQueryData(WEEKS_KEY.all(), (weeks: WeekPreview[] = []) =>
+				weeks.map((week) => (week.id === weekId ? optimisticWeek : week)),
+			)
 
 			return { previousWeek }
 		},
@@ -137,7 +140,10 @@ export const editWeekMutation = defineMutation(() => {
 			if (previousWeek) {
 				queryCache.setQueryData(
 					WEEKS_KEY.all(),
-					(weeks: WeekPreview[] = []) => [...weeks, previousWeek],
+					(weeks: WeekPreview[] = []) =>
+						weeks.map((week) =>
+							week.id === previousWeek.id ? previousWeek : week,
+						),
 				)
 			}
 			show('Edit was unsuccessful', 'error')
