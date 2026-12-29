@@ -1,5 +1,0 @@
-PATCH http://localhost:81/api/weeks/01a2c340-ce05-729d-9eeb-a3acaf82dc7d
-Headers:
-{'host': 'localhost:81', 'accept': '*/*', 'accept-encoding': 'gzip, deflate', 'connection': 'keep-alive', 'user-agent': 'python-httpx/0.28.1', 'cookie': 'wep_session=Otx-GuC5AcgnAUeIcbroRnxNuTXggyJNHXiST3zJjPI; wep_session=', 'content-length': '25', 'content-type': 'application/json'}
-Body:
-{"name":"new valid name"}

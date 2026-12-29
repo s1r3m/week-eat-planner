@@ -1,1 +1,0 @@
-2026-12-29 19:22:10.713 +00:00 | ERROR    | wep_qa.clients.api_client:_call:66 - Unexpected status code: 401, expected: 200: {"detail":"Could not validate credentials"}

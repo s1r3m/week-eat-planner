@@ -1,0 +1,5 @@
+POST http://localhost:81/api/auth/login
+Headers:
+{'host': 'localhost:81', 'accept': '*/*', 'accept-encoding': 'gzip, deflate', 'connection': 'keep-alive', 'user-agent': 'python-httpx/0.28.1', 'cookie': 'wep_session=Dqj8hs91ft3e4MRJDT6eF4mkW7oS6_A0DVrW75fpOhY', 'content-length': '54', 'content-type': 'application/json'}
+Body:
+{"email":"user_1@wep.com","password":"Us3rPas$w04d_1"}

@@ -1,5 +1,0 @@
-PATCH http://localhost:81/api/weeks/01a2c340-cd29-738a-8357-1807796d6f25
-Headers:
-{'host': 'localhost:81', 'accept': '*/*', 'accept-encoding': 'gzip, deflate', 'connection': 'keep-alive', 'user-agent': 'python-httpx/0.28.1', 'cookie': 'wep_session=KgP6QTbOW2m5YK329Uqu0ln06Jq1QBOXBO8l27qSs8E; wep_session=KgP6QTbOW2m5YK329Uqu0ln06Jq1QBOXBO8l27qSs8E', 'content-length': '11', 'content-type': 'application/json'}
-Body:
-{"name":""}
