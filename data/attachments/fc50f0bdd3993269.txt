@@ -1,0 +1,4 @@
+GET http://localhost:81/api/weeks
+Headers:
+{'host': 'localhost:81', 'accept': '*/*', 'accept-encoding': 'gzip, deflate', 'connection': 'keep-alive', 'user-agent': 'python-httpx/0.28.1', 'cookie': 'wep_session=FI8T07jhftn0KkM_I4uat4xO70YM9GCs2C5VIDnYJB0; wep_session=FI8T07jhftn0KkM_I4uat4xO70YM9GCs2C5VIDnYJB0'}
+Body:

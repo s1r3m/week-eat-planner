@@ -1,1 +1,0 @@
-2026-12-29 11:35:59.426 +00:00 | ERROR    | wep_qa.clients.api_client:_call:66 - Unexpected status code: 403, expected: 204: {"detail":"Week 01a2c195-f2b5-75fb-9af5-dc87cfbee125 forbidden"}

@@ -1,4 +1,0 @@
-DELETE http://localhost:81/api/weeks/01a2c195-f2b5-75fb-9af5-dc87cfbee125
-Headers:
-{'host': 'localhost:81', 'accept': '*/*', 'accept-encoding': 'gzip, deflate', 'connection': 'keep-alive', 'user-agent': 'python-httpx/0.28.1', 'cookie': 'wep_session=GDspameOu4EwwDQBAtV5fb6KVTR8kyLJuc5sOsX9LaI; wep_session=bknxpGsn5SpHQnYsTfMPMIvyH4rMygqO9oxEuNboQpw'}
-Body:
