@@ -5,7 +5,6 @@
 	import PageTitle from '@/common/ui/PageTitle.vue'
 	import { getUser } from '@/modules/auth/api/authApi'
 	import { getWeekQuery } from '@/modules/weeks/api/weeksApi'
-	import { useWeekDeleteDialog } from '@/modules/weeks/composables/useWeekDeleteDialog'
 	import SlotGrid from '@/modules/weeks/ui/SlotGrid.vue'
 	import WeekDeleteDialog from '@/modules/weeks/ui/WeekDeleteDialog.vue'
 
@@ -21,8 +20,6 @@
 	} = useQuery(getWeekQuery(route.params.id as string))
 
 	const { data: user } = getUser()
-
-	const { open } = useWeekDeleteDialog()
 </script>
 
 <template>
@@ -43,19 +40,6 @@
 					/>
 
 					<span class="page-title__button-label">Groceries</span>
-				</BaseButton>
-
-				<BaseButton
-					variant="danger"
-					aria-label="Delete week"
-					@click="open(week)"
-				>
-					<Icon
-						name="lucide:trash"
-						:size="24"
-					/>
-
-					<span class="page-title__button-label">Delete week</span>
 				</BaseButton>
 			</template>
 		</PageTitle>
