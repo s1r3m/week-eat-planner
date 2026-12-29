@@ -84,7 +84,9 @@ class AssertionActions(BaseActions):
 
     def _check_week_preview_response(self, response: Response, week: Week) -> None:
         assert week.id, f'week {week.name} was not created'
-        assert response.json() == {
+        body = response.json()
+        assert body['created_at']
+        assert body == {
             'id': week.id,
             'user_id': week.user.id,
             'name': week.name,

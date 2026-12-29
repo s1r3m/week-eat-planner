@@ -70,7 +70,7 @@
 
 		<PageErrorState
 			v-if="error"
-			name="sortedWeeks"
+			name="weeks"
 			:error="error"
 			@retry="refresh"
 		/>
