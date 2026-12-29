@@ -130,6 +130,52 @@ it.each([
 	},
 )
 
+it.each([
+	{ name: 'dialog', component: BaseDialog, content: DialogContent },
+	{
+		name: 'alert dialog',
+		component: BaseAlertDialog,
+		content: AlertDialogContent,
+	},
+])(
+	'preserves an existing body tabindex when restoring focus for the $name',
+	async ({ component, content }) => {
+		const previousTabIndex = document.body.getAttribute('tabindex')
+		document.body.setAttribute('tabindex', '0')
+		vi.spyOn(document, 'activeElement', 'get').mockReturnValue(null)
+		const bodyFocus = vi.spyOn(document.body, 'focus')
+		const open = ref(true)
+		try {
+			const { wrapper } = mountComposable(() => null, {
+				render: () =>
+					h(component, {
+						title: 'Confirmation',
+						description: 'Check the changes.',
+						modelValue: open.value,
+					}),
+				stubs,
+			})
+			const dialogContent = wrapper.getComponent(content)
+			dialogContent.vm.$emit('openAutoFocus', new Event('openAutoFocus'))
+			open.value = false
+			await nextTick()
+			dialogContent.vm.$emit(
+				'closeAutoFocus',
+				new Event('closeAutoFocus', { cancelable: true }),
+			)
+			await nextTick()
+
+			expect(bodyFocus).toHaveBeenCalledExactlyOnceWith({
+				preventScroll: true,
+			})
+			expect(document.body.getAttribute('tabindex')).toBe('0')
+		} finally {
+			if (previousTabIndex === null) document.body.toggleAttribute('tabindex')
+			else document.body.setAttribute('tabindex', previousTabIndex)
+		}
+	},
+)
+
 it.each([undefined, 'Helpful description'])(
 	'renders dialog content and an optional description: %s',
 	async (description) => {

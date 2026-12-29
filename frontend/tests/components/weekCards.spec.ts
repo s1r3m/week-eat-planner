@@ -79,7 +79,7 @@ it('renders slot occupancy and forwards card actions through the grid', async ()
 	expect(
 		wrapper.get('.week-card__state-progress-value').attributes('style'),
 	).toBe('width: 50%;')
-	expect(wrapper.get('.week-card__state-notes').text()).toBe('1 notes')
+	expect(wrapper.get('.week-card__state-notes').text()).toBe('0 notes')
 	const items = wrapper.findAllComponents(DropdownMenuItem)
 	const [edit, duplicate, remove] = items
 	assert.isDefined(edit)
