@@ -1,6 +1,4 @@
-import type { WeekPreview } from '@/modules/weeks/types'
-
-type SelectedWeek = Pick<WeekPreview, 'id' | 'name'>
+import type { SelectedWeek } from '@/modules/weeks/types'
 
 export const useWeekDeleteDialog = () => {
 	const week = useState<null | SelectedWeek>(

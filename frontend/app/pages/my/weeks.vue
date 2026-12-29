@@ -6,8 +6,10 @@
 	import { getWeeks } from '@/modules/weeks/api/weeksApi'
 	import { useWeekCreateDialog } from '@/modules/weeks/composables/useWeekCreateDialog'
 	import { useWeekDeleteDialog } from '@/modules/weeks/composables/useWeekDeleteDialog'
+	import { useWeekEditDialog } from '@/modules/weeks/composables/useWeekEditDialog'
 	import WeekCreateDialog from '@/modules/weeks/ui/WeekCreateDialog.vue'
 	import WeekDeleteDialog from '@/modules/weeks/ui/WeekDeleteDialog.vue'
+	import WeekEditDialog from '@/modules/weeks/ui/WeekEditDialog.vue'
 	import WeekGrid from '@/modules/weeks/ui/WeekGrid.vue'
 
 	definePageMeta({
@@ -16,6 +18,7 @@
 
 	const { data: weeks, error, refresh } = useQuery(getWeeks())
 	const { open: openCreate } = useWeekCreateDialog()
+	const { open: openEdit } = useWeekEditDialog()
 	const { open: openDelete } = useWeekDeleteDialog()
 
 	const SLOT_COVER = [
@@ -92,9 +95,12 @@
 			v-else
 			:weeks="weeks"
 			@delete="openDelete"
+			@edit="openEdit"
 		/>
 
 		<WeekCreateDialog />
+
+		<WeekEditDialog />
 
 		<WeekDeleteDialog />
 	</div>

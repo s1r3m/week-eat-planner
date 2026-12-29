@@ -10,7 +10,7 @@
 
 	defineEmits<{
 		delete: [Pick<WeekPreview, 'id' | 'name'>]
-		edit: [string]
+		edit: [Pick<WeekPreview, 'id' | 'name'>]
 	}>()
 </script>
 
@@ -23,7 +23,7 @@
 			v-for="week in weeks"
 			:key="week.id"
 			:week="week"
-			@edit="$emit('edit', week.id)"
+			@edit="$emit('edit', { id: week.id, name: week.name })"
 			@delete="$emit('delete', { id: week.id, name: week.name })"
 		/>
 	</div>

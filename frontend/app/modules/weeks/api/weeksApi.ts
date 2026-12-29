@@ -1,4 +1,5 @@
 import type {
+	IWeekEditVariables,
 	WeekCreatePayload,
 	WeekFull,
 	WeekPreview,
@@ -103,8 +104,48 @@ export const deleteWeekMutation = defineMutation(() => {
 		},
 		onSettled: (_response, _error, weekId) => {
 			Promise.all([
+				queryCache.invalidateQueries({ key: WEEKS_KEY.all() }),
+				queryCache.invalidateQueries({ key: WEEKS_KEY.single(weekId) }),
+			])
+		},
+	})
+})
+
+export const editWeekMutation = defineMutation(() => {
+	const { $api } = useNuxtApp()
+	const { show } = useGlobalToast()
+	const queryCache = useQueryCache()
+
+	return useMutation({
+		mutation: ({ weekId, body }: IWeekEditVariables) =>
+			$api<WeekPreview>(`/weeks/${weekId}`, { body, method: 'PATCH' }),
+		onMutate: ({ weekId, body }: IWeekEditVariables) => {
+			Promise.all([
 				queryCache.cancelQueries({ key: WEEKS_KEY.all() }),
 				queryCache.cancelQueries({ key: WEEKS_KEY.single(weekId) }),
+			])
+			const previousWeek = queryCache
+				.getQueryData<WeekPreview[]>(WEEKS_KEY.all())
+				?.find((week) => week.id === weekId)
+			if (!previousWeek) throw new Error('Week to edit was not found.')
+
+			previousWeek.name = body.name
+
+			return { previousWeek }
+		},
+		onError: (_error, _weekId, { previousWeek }) => {
+			if (previousWeek) {
+				queryCache.setQueryData(
+					WEEKS_KEY.all(),
+					(weeks: WeekPreview[] = []) => [...weeks, previousWeek],
+				)
+			}
+			show('Edit was unsuccessful', 'error')
+		},
+		onSettled: (_response, _error, { weekId }) => {
+			Promise.all([
+				queryCache.invalidateQueries({ key: WEEKS_KEY.all() }),
+				queryCache.invalidateQueries({ key: WEEKS_KEY.single(weekId) }),
 			])
 		},
 	})

@@ -1,6 +1,6 @@
 <script setup lang="ts">
+	import BaseButton from '@/common/ui/BaseButton.vue'
 	import { useAppNavigation } from '@/modules/main/composables/useAppNavigation'
-	import BaseButton from '~/common/ui/BaseButton.vue'
 
 	defineProps<{
 		collapsed?: boolean

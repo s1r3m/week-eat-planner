@@ -19,8 +19,7 @@
 		</template>
 
 		<DropdownMenuItem
-			class="dropdown__item dropdown__item--disabled"
-			disabled
+			class="dropdown__item"
 			@click.prevent="$emit('edit')"
 		>
 			<Icon name="lucide:pen" />
