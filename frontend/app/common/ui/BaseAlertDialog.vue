@@ -24,7 +24,18 @@
 
 	const restoreFocus = async () => {
 		await nextTick()
-		if (!open.value) returnTarget.value?.focus({ preventScroll: true })
+		if (open.value) return
+
+		const target = returnTarget.value
+		if (target?.isConnected && !target.closest('[aria-hidden="true"]')) {
+			target.focus({ preventScroll: true })
+			return
+		}
+
+		const bodyTabIndex = document.body.getAttribute('tabindex')
+		if (bodyTabIndex === null) document.body.tabIndex = -1
+		document.body.focus({ preventScroll: true })
+		if (bodyTabIndex === null) document.body.removeAttribute('tabindex')
 	}
 </script>
 

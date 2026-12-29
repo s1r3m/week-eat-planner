@@ -82,6 +82,54 @@ it.each([
 	},
 )
 
+it.each([
+	{
+		name: 'dialog',
+		component: BaseDialog,
+		content: DialogContent,
+		unavailable: 'detached',
+	},
+	{
+		name: 'alert dialog',
+		component: BaseAlertDialog,
+		content: AlertDialogContent,
+		unavailable: 'hidden',
+	},
+])(
+	'moves focus to the document when the $name return target is $unavailable',
+	async ({ component, content, unavailable }) => {
+		const hiddenContainer = document.createElement('div')
+		const opener = document.createElement('button')
+		hiddenContainer.append(opener)
+		document.body.append(hiddenContainer)
+		opener.focus()
+		const open = ref(true)
+		try {
+			const { wrapper } = mountComposable(() => null, {
+				render: () =>
+					h(component, {
+						title: 'Confirmation',
+						description: 'Check the changes.',
+						modelValue: open.value,
+					}),
+				stubs,
+			})
+			const dialogContent = wrapper.getComponent(content)
+			dialogContent.vm.$emit('openAutoFocus', new Event('openAutoFocus'))
+			open.value = false
+			await nextTick()
+			if (unavailable === 'detached') opener.remove()
+			else hiddenContainer.setAttribute('aria-hidden', 'true')
+			dialogContent.vm.$emit('closeAutoFocus', new Event('closeAutoFocus'))
+			await nextTick()
+
+			expect(document.activeElement).toBe(document.body)
+		} finally {
+			hiddenContainer.remove()
+		}
+	},
+)
+
 it.each([undefined, 'Helpful description'])(
 	'renders dialog content and an optional description: %s',
 	async (description) => {
