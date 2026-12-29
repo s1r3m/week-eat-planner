@@ -60,8 +60,8 @@
 	}
 
 	.base-input__label {
-		color: var(--text-muted);
 		font-size: var(--text-14);
+		line-height: 1.16;
 	}
 
 	.base-input__wrapper {

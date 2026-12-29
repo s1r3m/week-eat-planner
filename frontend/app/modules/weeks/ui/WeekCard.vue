@@ -1,6 +1,7 @@
 <script setup lang="ts">
 	import type { WeekPreview } from '@/modules/weeks/types'
 
+	import { useWeekCard } from '@/modules/weeks/composables/useWeekCard'
 	import { DAYS } from '@/modules/weeks/constants'
 	import WeekMenu from '@/modules/weeks/ui/WeekMenu.vue'
 
@@ -13,14 +14,7 @@
 		edit: []
 	}>()
 
-	const slots = computed(() => props.week.meal_slots ?? [])
-	const slotCount = computed(() => slots.value.length)
-	const filled = computed(
-		() => slots.value.filter((s) => s.recipe_id !== null).length,
-	)
-	const notesCount = computed(
-		() => slots.value.filter((s) => s.recipe_id).length, // TODO: use notes after implemented
-	)
+	const { filled, slots, slotCount, notesCount } = useWeekCard(() => props.week)
 </script>
 
 <template>
@@ -85,7 +79,7 @@
 		display: flex;
 		flex-direction: column;
 		gap: var(--space-4);
-		padding: var(--space-2);
+		padding: var(--space-4);
 		border: 1px solid var(--border);
 		border-radius: var(--radius-lg);
 		background-color: var(--bg-elevated);

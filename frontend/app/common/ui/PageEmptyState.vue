@@ -26,17 +26,19 @@
 		flex-direction: column;
 		align-items: center;
 		gap: var(--space-4);
-		padding: var(--space-2);
-		border: 1px solid var(--brand-primary);
-		border-radius: var(--radius-md);
+		padding: var(--space-4);
+		border: 1px dashed var(--border);
+		border-radius: var(--radius-lg);
 		background-color: var(--bg-elevated);
 	}
 
 	.empty-state__title {
 		font-size: var(--text-24);
+		font-weight: 700;
+		line-height: 1.2;
 	}
 
 	.empty-state__description {
-		color: var(--brand-primary);
+		color: var(--text-muted);
 	}
 </style>

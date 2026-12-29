@@ -48,7 +48,6 @@
 		height: var(--header-height);
 		padding: var(--space-4) var(--space-1);
 		border-bottom: 1px solid var(--border);
-		background-color: var(--bg-elevated);
 		inset: 0;
 		backdrop-filter: blur(var(--blur));
 	}

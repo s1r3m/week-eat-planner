@@ -6,6 +6,7 @@
 	import BaseButton from '@/common/ui/BaseButton.vue'
 	import BaseDialog from '@/common/ui/BaseDialog.vue'
 	import BaseInput from '@/common/ui/BaseInput.vue'
+	import LoadingSpinner from '@/common/ui/LoadingSpinner.vue'
 	import { createWeekMutation } from '@/modules/weeks/api/weeksApi'
 	import { useWeekCreateDialog } from '@/modules/weeks/composables/useWeekCreateDialog'
 
@@ -13,20 +14,23 @@
 	const { mutate: create, isLoading } = createWeekMutation()
 
 	const form = ref<WeekCreatePayload>({ name: '' })
+	const formId = useId()
 
 	const onSubmit = () => {
 		create({ name: form.value.name.trim() })
-		form.value = { name: '' }
 		close()
+		form.value = { name: '' }
 	}
 </script>
 
 <template>
 	<BaseDialog
 		v-model="isOpen"
-		title="Create a new week"
+		title="New week"
+		description="An empty Monday–Sunday plan, ready to fill."
 	>
 		<form
+			:id="formId"
 			class="form"
 			@submit.prevent="onSubmit"
 		>
@@ -35,7 +39,9 @@
 				label="Name"
 				placeholder="e.g. Week 1"
 			/>
+		</form>
 
+		<template #controls>
 			<div class="form__controls">
 				<DialogClose as-child>
 					<BaseButton variant="secondary">Cancel</BaseButton>
@@ -43,12 +49,15 @@
 
 				<BaseButton
 					type="submit"
+					:form="formId"
 					:disabled="!form.name.trim() || isLoading"
 				>
-					{{ isLoading ? 'Creating...' : 'Create' }}
+					<LoadingSpinner v-if="isLoading" />
+
+					{{ isLoading ? 'Creating...' : 'Create week' }}
 				</BaseButton>
 			</div>
-		</form>
+		</template>
 	</BaseDialog>
 </template>
 
@@ -61,10 +70,13 @@
 
 	.form__controls {
 		display: flex;
+		justify-content: flex-end;
 		gap: var(--space-2);
 	}
 
-	.form__controls > * {
-		width: 100%;
+	@media (--mobile) {
+		.form__controls > * {
+			width: 100%;
+		}
 	}
 </style>
