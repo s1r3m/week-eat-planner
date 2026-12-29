@@ -3,8 +3,8 @@
 
 	import BaseButton from '@/common/ui/BaseButton.vue'
 	import BaseDialog from '@/common/ui/BaseDialog.vue'
+	import LoadingSpinner from '@/common/ui/LoadingSpinner.vue'
 	import { useWeekDeleteConfirmation } from '@/modules/weeks/composables/useWeekDeleteConfirmation'
-	import LoadingSpinner from '~/common/ui/LoadingSpinner.vue'
 
 	const { confirm, isLoading, isOpen, week } = useWeekDeleteConfirmation()
 </script>

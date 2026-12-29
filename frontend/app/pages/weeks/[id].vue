@@ -28,7 +28,7 @@
 <template>
 	<div class="page-container">
 		<PageTitle
-			v-if="week"
+			v-if="week && !error"
 			:name="week.name"
 			hint="Your weekly plan. Assign recipes to the slots or add a note."
 		>
@@ -73,7 +73,7 @@
 		/>
 
 		<SlotGrid
-			v-if="week"
+			v-if="week && !error"
 			:week="week"
 		/>
 

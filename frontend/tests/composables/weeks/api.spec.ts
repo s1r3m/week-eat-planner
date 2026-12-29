@@ -2,12 +2,17 @@
 import { beforeEach, expect, it, mock } from 'bun:test'
 import assert from 'node:assert/strict'
 
-import type { WeekCreatePayload, WeekPreview } from '@/modules/weeks/types'
+import type {
+	IWeekEditVariables,
+	WeekCreatePayload,
+	WeekPreview,
+} from '@/modules/weeks/types'
 
 import { useGlobalToast } from '@/common/composables/useGlobalToast'
 import {
 	createWeekMutation,
 	deleteWeekMutation,
+	editWeekMutation,
 	getWeekQuery,
 	getWeeks,
 } from '@/modules/weeks/api/weeksApi'
@@ -38,6 +43,20 @@ interface DeleteOptions {
 	onMutate: (id: string) => { removedWeek: WeekPreview }
 	onSettled: (response: null, error: null, id: string) => void
 }
+interface EditOptions {
+	mutation: (variables: IWeekEditVariables) => Promise<WeekPreview>
+	onError: (
+		error: Error,
+		variables: IWeekEditVariables,
+		context: { previousWeek?: WeekPreview },
+	) => void
+	onMutate: (variables: IWeekEditVariables) => { previousWeek: WeekPreview }
+	onSettled: (
+		response: null | WeekPreview,
+		error: Error | null,
+		variables: IWeekEditVariables,
+	) => void
+}
 const existing: WeekPreview = {
 	id: 'week-1',
 	name: 'Week one',
@@ -55,9 +74,12 @@ const setQueryData = mock(
 const refresh = mock()
 const createHook = mock((options: CreateOptions) => options)
 const deleteHook = mock((options: DeleteOptions) => options)
+const editHook = mock((options: EditOptions) => options)
 beforeEach(() => {
 	createHook.mockClear()
 	deleteHook.mockClear()
+	editHook.mockClear()
+	existing.name = 'Week one'
 	for (const function_ of [
 		api,
 		cancelQueries,
@@ -170,5 +192,44 @@ it('removes a week optimistically and restores it on failure', async () => {
 	getQueryData.mockReturnValueOnce([])
 	expect(() => remove.onMutate('missing')).toThrow(
 		'Week to delete was not found',
+	)
+})
+it('edits a week optimistically and restores the previous week on failure', async () => {
+	Object.assign(globalThis, { useMutation: editHook })
+	editWeekMutation()
+	const edit = editHook.mock.calls[0]?.[0]
+	assert.ok(edit)
+	const variables = { weekId: 'week-1', body }
+
+	const context = edit.onMutate(variables)
+	expect(context.previousWeek.name).toBe('Week one')
+	expect(setQueryData.mock.calls[0]?.[1]([existing])).toEqual([
+		{ ...existing, name: 'New' },
+	])
+	await edit.mutation(variables)
+	expect(api).toHaveBeenCalledWith('/weeks/week-1', {
+		method: 'PATCH',
+		body,
+	})
+
+	edit.onError(new Error('offline'), variables, context)
+	expect(
+		setQueryData.mock.calls[1]?.[1]([{ ...existing, name: 'New' }]),
+	).toEqual([context.previousWeek])
+	edit.onError(new Error('missing context'), variables, {})
+	expect(useGlobalToast().toasts.value.map((toast) => toast.message)).toEqual([
+		'Edit was unsuccessful',
+		'Edit was unsuccessful',
+	])
+
+	edit.onSettled(existing, null, variables)
+	expect(invalidateQueries).toHaveBeenCalledWith({ key: WEEKS_KEY.all() })
+	expect(invalidateQueries).toHaveBeenCalledWith({
+		key: WEEKS_KEY.single('week-1'),
+	})
+
+	getQueryData.mockReturnValueOnce([])
+	expect(() => edit.onMutate({ weekId: 'missing', body })).toThrow(
+		'Week to edit was not found',
 	)
 })
