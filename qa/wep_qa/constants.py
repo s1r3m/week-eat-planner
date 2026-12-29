@@ -36,7 +36,7 @@ class Error(ErrorData, Enum):
     BAD_CREDENTIALS = HTTPStatus.UNAUTHORIZED, 'Could not validate credentials'
     EMAIL_IS_TAKEN = HTTPStatus.CONFLICT, 'User already exists'
     NO_SESSION_IN_REQUEST = HTTPStatus.UNAUTHORIZED, 'No session token in request'
-    WEEK_EMPTY_NAME = HTTPStatus.CONFLICT, 'Name must be provided'
+    AT_LEAST_ONE_SYMBOL = HTTPStatus.UNPROCESSABLE_CONTENT, 'String should have at least 1 character'
     WEEK_FORBIDDEN_TPL = HTTPStatus.FORBIDDEN, 'Week {} forbidden'
     WEEK_NOT_FOUND_TPL = HTTPStatus.CONFLICT, 'Week {} not found'
 

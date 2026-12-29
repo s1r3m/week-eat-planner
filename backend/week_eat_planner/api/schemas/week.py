@@ -2,7 +2,7 @@
 
 from typing import Any
 
-from pydantic import BaseModel, ConfigDict, model_validator
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from week_eat_planner.api.schemas.common import OwnerId, RecordId
 from week_eat_planner.api.schemas.meal_slot import MealSlotMinimal, MealSlotRead
@@ -16,7 +16,7 @@ class WeekBase(BaseModel):
         name: The name or label for the week.
     """
 
-    name: str
+    name: str = Field(min_length=1)
 
 
 class WeekCreate(WeekBase):

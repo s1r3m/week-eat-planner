@@ -51,6 +51,13 @@ async def test_create_week__with_auth__week_in_response(auth_client_for_created_
     assert body == {'name': WEEK_1_NAME, 'user_id': str(created_user.id)}
 
 
+async def test_create_week__empty_name__error_response(auth_client_for_created_user, created_user):
+    response = await auth_client_for_created_user.post(AppUrl.WEEKS, json={'name': ''})
+
+    assert response.status_code == status.HTTP_422_UNPROCESSABLE_CONTENT
+    assert response.json()['detail'][0]['msg'] == 'String should have at least 1 character'
+
+
 async def test_get_weeks__empty_db__empty_response(auth_client_for_created_user):
     response = await auth_client_for_created_user.get(AppUrl.WEEKS)
 
