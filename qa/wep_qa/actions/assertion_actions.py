@@ -1,6 +1,6 @@
 import allure
+import pytest
 from httpx import Response
-from pytest import ExceptionInfo
 
 from wep_qa.actions.base_actions import BaseActions
 from wep_qa.constants import AUTH_SESSION, DayOfWeek, Error, Header, MealType
@@ -14,13 +14,13 @@ class AssertionActions(BaseActions):
         assert response.text == 'pong'
 
     @allure.step
-    def check_error_response(self, exc: ExceptionInfo, error: Error) -> None:
+    def check_error_response(self, exc: pytest.ExceptionInfo, error: Error) -> None:
         response: Response = exc.value.response
         assert response.status_code == error.code
         assert response.json() == {'detail': error.detail}
 
     @allure.step
-    def check_validation_error_response(self, exc: ExceptionInfo, error: Error) -> None:
+    def check_validation_error_response(self, exc: pytest.ExceptionInfo, error: Error) -> None:
         response: Response = exc.value.response
         assert response.status_code == error.code
         body = response.json()
