@@ -4,6 +4,8 @@ import { useWeekCreateDialog } from '@/modules/weeks/composables/useWeekCreateDi
 import { useWeekCreateForm } from '@/modules/weeks/composables/useWeekCreateForm'
 import { useWeekDeleteConfirmation } from '@/modules/weeks/composables/useWeekDeleteConfirmation'
 import { useWeekDeleteDialog } from '@/modules/weeks/composables/useWeekDeleteDialog'
+import { useWeekEditDialog } from '@/modules/weeks/composables/useWeekEditDialog'
+import { useWeekEditForm } from '@/modules/weeks/composables/useWeekEditForm'
 
 const mutate = mock()
 const loading = ref(false)
@@ -36,6 +38,33 @@ it('submits a trimmed name, closes and clears the create draft', () => {
 	expect(mutate).toHaveBeenCalledWith({ name: 'New' })
 	expect(dialog.isOpen.value).toBe(false)
 	expect(create.form.value.name).toBe('')
+})
+it('resets the edit draft when reopening, including for the same week', async () => {
+	Object.assign(globalThis, {
+		useMutation: () => ({ mutate, isLoading: loading }),
+	})
+	const dialog = useWeekEditDialog()
+	const edit = useWeekEditForm()
+
+	dialog.open({ id: 'week-1', name: 'Week one' })
+	await nextTick()
+	edit.form.value.name = 'Canceled draft'
+	dialog.close()
+	dialog.open({ id: 'week-1', name: 'Week one' })
+	await nextTick()
+	expect(edit.form.value.name).toBe('Week one')
+
+	edit.form.value.name = 'Canceled again'
+	dialog.close()
+	dialog.open({ id: 'week-2', name: 'Week two' })
+	await nextTick()
+	expect(edit.form.value.name).toBe('Week two')
+	edit.form.value.name = 'Renamed week two'
+	edit.submit()
+	expect(mutate).toHaveBeenCalledWith({
+		weekId: 'week-2',
+		body: { name: 'Renamed week two' },
+	})
 })
 it('deletes the selection and ignores stale confirmations after close', async () => {
 	const dialog = useWeekDeleteDialog()
