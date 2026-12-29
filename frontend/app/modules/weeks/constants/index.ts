@@ -22,3 +22,21 @@ export const MEAL_TYPES = [
 	'DINNER',
 	'SNACK',
 ] satisfies MealType[]
+
+export const SLOT_COVER = [
+	{
+		id: 1,
+		text: 'Recipe',
+		type: 'recipe',
+	},
+	{
+		id: 2,
+		text: 'Note (e.g. Eat Out)',
+		type: 'note',
+	},
+	{
+		id: 3,
+		text: 'Empty',
+		type: 'empty',
+	},
+]

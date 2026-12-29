@@ -1,8 +1,9 @@
 """Week schemas and conversion of flat meal slots into daily groups."""
 
-from typing import Any
+from datetime import datetime
+from typing import Annotated, Any
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
 
 from week_eat_planner.api.schemas.common import OwnerId, RecordId
 from week_eat_planner.api.schemas.meal_slot import MealSlotMinimal, MealSlotRead
@@ -16,7 +17,7 @@ class WeekBase(BaseModel):
         name: The name or label for the week.
     """
 
-    name: str = Field(min_length=1)
+    name: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)] = Field(description='Name')
 
 
 class WeekCreate(WeekBase):
@@ -34,6 +35,7 @@ class WeekUpdate(WeekBase):
 class WeekReadMinimal(WeekBase, OwnerId, RecordId):
     """Schema for a minimal representation of a week."""
 
+    created_at: datetime
     meal_slots: list[MealSlotMinimal]
 
     model_config = ConfigDict(from_attributes=True)

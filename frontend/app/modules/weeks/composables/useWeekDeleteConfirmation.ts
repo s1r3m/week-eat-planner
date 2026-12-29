@@ -4,11 +4,10 @@ import { useWeekDeleteDialog } from '@/modules/weeks/composables/useWeekDeleteDi
 export const useWeekDeleteConfirmation = () => {
 	const { close, isOpen, week } = useWeekDeleteDialog()
 	const { mutate: remove, isLoading } = deleteWeekMutation()
-	const confirm = async () => {
+	const confirm = () => {
 		if (!week.value) return
 		remove(week.value.id)
 		close()
-		await navigateTo({ name: 'my-weeks' })
 	}
 	return { confirm, isLoading, isOpen, week }
 }

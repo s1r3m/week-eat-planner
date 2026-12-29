@@ -1,3 +1,4 @@
+import pytest
 import pytest_asyncio
 from fastapi import status
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -48,11 +49,19 @@ async def test_create_week__with_auth__week_in_response(auth_client_for_created_
     assert {(slot['day_of_week'], slot['meal_type']) for slot in meal_slots} == expected
     assert all(slot['recipe_id'] is None for slot in meal_slots)
     assert len({slot['id'] for slot in meal_slots}) == len(MealType) * len(DayOfWeek)
+    assert body.pop('created_at')
     assert body == {'name': WEEK_1_NAME, 'user_id': str(created_user.id)}
 
 
-async def test_create_week__empty_name__error_response(auth_client_for_created_user, created_user):
-    response = await auth_client_for_created_user.post(AppUrl.WEEKS, json={'name': ''})
+@pytest.mark.parametrize(
+    'name',
+    [
+        pytest.param('', id='empty_string'),
+        pytest.param(' ', id='spaces_only'),
+    ],
+)
+async def test_create_week__empty_name__error_response(auth_client_for_created_user, name):
+    response = await auth_client_for_created_user.post(AppUrl.WEEKS, json={'name': name})
 
     assert response.status_code == status.HTTP_422_UNPROCESSABLE_CONTENT
     assert response.json()['detail'][0]['msg'] == 'String should have at least 1 character'
@@ -121,6 +130,7 @@ async def test_update_week__new_name__week_in_response(auth_client_for_created_u
     assert {(slot['day_of_week'], slot['meal_type']) for slot in meal_slots} == expected
     assert all(slot['recipe_id'] is None for slot in meal_slots)
     assert len({slot['id'] for slot in meal_slots}) == len(MealType) * len(DayOfWeek)
+    assert body.pop('created_at')
     assert body == {
         'id': str(created_week.id),
         'name': new_name,
