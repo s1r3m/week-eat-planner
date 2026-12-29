@@ -1,0 +1,5 @@
+Status: 200
+Headers:
+{'server': 'nginx/1.31.11', 'date': 'Tue, 29 Dec 2026 16:18:25 GMT', 'content-type': 'application/json', 'content-length': '155', 'connection': 'keep-alive', 'vary': 'Origin'}
+Body:
+{"id":"01a2c298-869d-7481-b5cb-9785ae4b0923","email":"user_1@wep.com","is_email_verified":true,"username":"User 1","avatar_url":null,"oauth_provider":null}

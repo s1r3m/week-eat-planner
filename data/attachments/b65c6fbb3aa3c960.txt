@@ -1,1 +1,0 @@
-2026-12-29 14:31:36.818 +00:00 | ERROR    | wep_qa.clients.api_client:_call:66 - Unexpected status code: 409, expected: 200: {"detail":"Week missing_id not found"}
