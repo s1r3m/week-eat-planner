@@ -8,30 +8,13 @@
 		success: []
 	}>()
 
-	const {
-		email,
-		errors,
-		handleSubmit,
-		isLoading,
-		meta,
-		password,
-		register,
-		serverError,
-		username,
-	} = useSignupForm()
-
+	const { clearError, errors, form, isLoading, register, serverError } =
+		useSignupForm()
 	const formId = useId()
-	const revealed = ref<boolean>(false)
-
-	const onSubmit = handleSubmit(async (values) => {
-		try {
-			await register(values)
-		} catch {
-			// The form displays the error set by useSignupForm.
-			return
-		}
-		emits('success')
-	})
+	const revealed = ref(false)
+	const onSubmit = async () => {
+		if (await register()) emits('success')
+	}
 </script>
 
 <template>
@@ -51,28 +34,31 @@
 			/>
 
 			<BaseInput
-				v-model="username"
+				v-model="form.username"
 				label="Username"
 				placeholder="Enter username"
 				autocomplete="username"
 				:error="errors.username"
+				@update:model-value="clearError('username')"
 			/>
 
 			<BaseInput
-				v-model="email"
+				v-model="form.email"
 				label="Email"
 				autocomplete="email"
 				placeholder="Enter email"
 				:error="errors.email"
+				@update:model-value="clearError('email')"
 			/>
 
 			<BaseInput
-				v-model="password"
+				v-model="form.password"
 				label="Password"
 				:type="revealed ? 'text' : 'password'"
 				placeholder="Enter password"
 				autocomplete="new-password"
 				:error="errors.password"
+				@update:model-value="clearError('password')"
 			>
 				<template #icon-right>
 					<BaseButton
@@ -92,7 +78,7 @@
 
 			<BaseButton
 				type="submit"
-				:disabled="!meta.valid || isLoading"
+				:disabled="isLoading"
 			>
 				{{ isLoading ? 'Creating a profile...' : 'Register' }}
 			</BaseButton>

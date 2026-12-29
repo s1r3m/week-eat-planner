@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'bun:test'
 
 import { getRedirectTarget, isUnauthorized } from '@/modules/auth/utils/session'
 

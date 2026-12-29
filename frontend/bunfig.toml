@@ -1,0 +1,7 @@
+[test]
+root = "./tests"
+preload = ["./tests/setup.ts"]
+coverageThreshold = 1.0
+coverageReporter = ["text", "lcov"]
+coverageDir = "coverage"
+coveragePathIgnorePatterns = ["**/tests/**", "**/.nuxt/**", "**/node_modules/**"]

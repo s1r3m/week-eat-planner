@@ -8,7 +8,6 @@
 		AlertDialogTitle,
 		VisuallyHidden,
 	} from 'reka-ui'
-	import { nextTick, ref } from 'vue'
 
 	defineProps<{
 		description: string

@@ -1,26 +1,14 @@
 <script setup lang="ts">
 	import { DialogClose } from 'reka-ui'
 
-	import type { WeekCreatePayload } from '@/modules/weeks/types'
-
 	import BaseButton from '@/common/ui/BaseButton.vue'
 	import BaseDialog from '@/common/ui/BaseDialog.vue'
 	import BaseInput from '@/common/ui/BaseInput.vue'
 	import LoadingSpinner from '@/common/ui/LoadingSpinner.vue'
-	import { createWeekMutation } from '@/modules/weeks/api/weeksApi'
-	import { useWeekCreateDialog } from '@/modules/weeks/composables/useWeekCreateDialog'
+	import { useWeekCreateForm } from '@/modules/weeks/composables/useWeekCreateForm'
 
-	const { close, isOpen } = useWeekCreateDialog()
-	const { mutate: create, isLoading } = createWeekMutation()
-
-	const form = ref<WeekCreatePayload>({ name: '' })
+	const { canSubmit, form, isLoading, isOpen, submit } = useWeekCreateForm()
 	const formId = useId()
-
-	const onSubmit = () => {
-		create({ name: form.value.name.trim() })
-		close()
-		form.value = { name: '' }
-	}
 </script>
 
 <template>
@@ -32,7 +20,7 @@
 		<form
 			:id="formId"
 			class="form"
-			@submit.prevent="onSubmit"
+			@submit.prevent="submit"
 		>
 			<BaseInput
 				v-model="form.name"
@@ -50,7 +38,7 @@
 				<BaseButton
 					type="submit"
 					:form="formId"
-					:disabled="!form.name.trim() || isLoading"
+					:disabled="!canSubmit"
 				>
 					<LoadingSpinner v-if="isLoading" />
 

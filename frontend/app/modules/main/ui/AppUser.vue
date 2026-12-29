@@ -2,7 +2,7 @@
 	import { DropdownMenuItem } from 'reka-ui'
 
 	import BaseDropdown from '@/common/ui/BaseDropdown.vue'
-	import { getUser, logoutMutation } from '@/modules/auth/api/authApi'
+	import { useUserMenu } from '@/modules/main/composables/useUserMenu'
 
 	defineProps<{
 		collapsed?: boolean
@@ -12,18 +12,7 @@
 		navigate: []
 	}>()
 
-	const { data: user } = getUser()
-	const { isLoading, mutateAsync: logout } = logoutMutation()
-
-	const onLogout = async () => {
-		try {
-			await logout()
-			emits('navigate')
-			navigateTo({ name: 'index' })
-		} catch {
-			// Ignore
-		}
-	}
+	const { user, isLoading, onLogout } = useUserMenu(() => emits('navigate'))
 </script>
 
 <template>

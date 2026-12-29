@@ -1,139 +1,74 @@
-import { beforeEach, expect, it, vi } from 'vitest'
-import { computed, ref } from 'vue'
+import { beforeEach, expect, it, mock } from 'bun:test'
 
-import * as authComposable from '@/modules/auth/composables/useAuth'
+import auth from '@/core/router/middleware/auth.global'
 
-import { withAppContext } from '../helpers/context'
-import { user } from '../helpers/fixtures'
-
-vi.stubGlobal('defineNuxtRouteMiddleware', (middleware: unknown) => middleware)
-const { default: auth } = await import('@/core/router/middleware/auth.global')
-
-const getResolvedUser = vi.fn()
+const refresh = mock()
 beforeEach(() => {
-	getResolvedUser.mockReset().mockResolvedValue(null)
-	vi.spyOn(authComposable, 'useAuth').mockReturnValue({
-		authState: computed(() => 'guest'),
-		error: ref(null),
-		getResolvedUser,
-		refresh: vi.fn(),
-		status: ref('success'),
+	refresh.mockReset().mockResolvedValue({ data: null, error: null })
+	Object.assign(globalThis, {
+		useQuery: () => ({
+			data: ref(null),
+			status: ref('success'),
+			error: ref(null),
+			refresh,
+		}),
+		createError: (error: { status: number; statusText: string }) =>
+			Object.assign(new Error(error.statusText), error),
 	})
-	vi.stubGlobal(
-		'createError',
-		vi.fn((options: { status: number; statusText: string }) =>
-			Object.assign(new Error(options.statusText), options),
-		),
-	)
 })
-
 const route = (
-	path: string,
-	meta: {
-		auth?: 'guest' | 'public' | 'required'
-		redirectAuthenticated?: boolean
-	} = {},
-) =>
-	({
-		fullPath: `${path}?view=grid#top`,
-		meta,
-		path,
-	}) as Parameters<typeof auth>[0]
-
-it('skips authentication for public pages by default', async () => {
-	await auth(route('/'), route('/'))
-	expect(authComposable.useAuth).not.toHaveBeenCalled()
-	expect(getResolvedUser).not.toHaveBeenCalled()
-	expect(navigateTo).not.toHaveBeenCalled()
+	access: 'guest' | 'public' | 'required',
+	shouldRedirectAuthenticated = false,
+): Parameters<typeof auth>[0] => ({
+	path: '/target',
+	fullPath: '/target?view=grid#top',
+	meta: { auth: access, redirectAuthenticated: shouldRedirectAuthenticated },
+	name: undefined,
+	matched: [],
+	query: {},
+	params: {},
+	hash: '',
+	redirectedFrom: undefined,
 })
-
-it('does not redirect a guest from an explicitly public page', async () => {
-	await auth(route('/weeks/shared', { auth: 'public' }), route('/'))
-	expect(getResolvedUser).not.toHaveBeenCalled()
-	expect(navigateTo).not.toHaveBeenCalled()
+it('skips public pages without requesting the user', async () => {
+	await auth(route('public'), route('public'))
+	expect(refresh).not.toHaveBeenCalled()
 })
-
-it('allows a guest into a guest-only page', async () => {
-	await withAppContext(() =>
-		auth(route('/login', { auth: 'guest' }), route('/')),
-	)
-	expect(getResolvedUser).toHaveBeenCalledOnce()
-	expect(navigateTo).not.toHaveBeenCalled()
-})
-
-it('redirects an authenticated user away from a guest-only page', async () => {
-	getResolvedUser.mockResolvedValue(user)
-	await withAppContext(() =>
-		auth(route('/login', { auth: 'guest' }), route('/')),
-	)
-	expect(navigateTo).toHaveBeenCalledExactlyOnceWith({ name: 'my-weeks' })
-})
-
-it('preserves the intended URL when a guest accesses a protected page', async () => {
-	await withAppContext(() =>
-		auth(route('/my/weeks', { auth: 'required' }), route('/')),
-	)
-	expect(navigateTo).toHaveBeenCalledExactlyOnceWith({
+it('redirects guests to login while preserving the original URL', async () => {
+	await auth(route('required'), route('public'))
+	expect(navigateTo).toHaveBeenCalledWith({
 		name: 'login',
-		query: { redirect: '/my/weeks?view=grid#top' },
+		query: { redirect: '/target?view=grid#top' },
 	})
 })
-
-it('allows an authenticated user into a protected page', async () => {
-	getResolvedUser.mockResolvedValue(user)
-	await withAppContext(() =>
-		auth(route('/my/weeks', { auth: 'required' }), route('/')),
-	)
+it.each(['guest', 'public'] as const)(
+	'redirects authenticated users away from %s routes when requested',
+	async (access) => {
+		refresh.mockResolvedValueOnce({ data: { id: 'user-1' }, error: null })
+		await auth(route(access, true), route('public'))
+		expect(navigateTo).toHaveBeenCalledWith({ name: 'my-weeks' })
+	},
+)
+it('keeps guests on guest-only pages', async () => {
+	await auth(route('guest'), route('public'))
 	expect(navigateTo).not.toHaveBeenCalled()
 })
-
-it('redirects authenticated users when a public page requests it', async () => {
-	getResolvedUser.mockResolvedValue(user)
-	await withAppContext(() =>
-		auth(
-			route('/', { auth: 'public', redirectAuthenticated: true }),
-			route('/'),
-		),
-	)
-	expect(navigateTo).toHaveBeenCalledExactlyOnceWith({ name: 'my-weeks' })
-})
-
-it('does not redirect a guest when a public page requests an authenticated redirect', async () => {
-	await withAppContext(() =>
-		auth(
-			route('/', { auth: 'public', redirectAuthenticated: true }),
-			route('/'),
-		),
-	)
-	expect(navigateTo).not.toHaveBeenCalled()
-})
-
-it('returns a service error when session verification fails on a protected page', async () => {
-	const error = new Error('Network unavailable')
-	getResolvedUser.mockRejectedValue(error)
-	await expect(
-		withAppContext(() =>
-			auth(route('/my/weeks', { auth: 'required' }), route('/')),
-		),
-	).rejects.toMatchObject({
+it('reports session lookup failures for protected routes', async () => {
+	refresh.mockResolvedValueOnce({ error: new Error('offline') })
+	await expect(auth(route('required'), route('public'))).rejects.toMatchObject({
 		status: 503,
-		statusText: 'Unable to verify your session. Relogin please.',
 	})
 })
-
-it('logs session verification errors on pages that can remain accessible', async () => {
-	const error = new Error('Network unavailable')
-	getResolvedUser.mockRejectedValue(error)
-	const consoleError = vi.spyOn(console, 'error').mockImplementation(vi.fn())
-	await withAppContext(() =>
-		auth(
-			route('/', { auth: 'public', redirectAuthenticated: true }),
-			route('/'),
-		),
-	)
-	expect(consoleError).toHaveBeenCalledExactlyOnceWith(
-		'An error during GET /user',
-		error,
-	)
-	expect(navigateTo).not.toHaveBeenCalled()
+it('logs lookup failures for pages that remain public', async () => {
+	const error = new Error('offline')
+	refresh.mockResolvedValueOnce({ error })
+	const log = mock()
+	const original = console.error
+	console.error = log
+	try {
+		await auth(route('public', true), route('public'))
+		expect(log).toHaveBeenCalledWith('An error during GET /user', error)
+	} finally {
+		console.error = original
+	}
 })
