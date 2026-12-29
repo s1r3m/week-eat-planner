@@ -1,78 +1,55 @@
-import { afterEach, expect, it, vi } from 'vitest'
+import { afterEach, expect, it, mock } from 'bun:test'
 
+import apiPlugin from '@/plugins/api'
+
+const originalSsr = process.env.SSR
 afterEach(() => {
-	vi.unstubAllEnvs()
+	if (originalSsr === undefined) delete process.env.SSR
+	else process.env.SSR = originalSsr
 })
-
-vi.stubGlobal('defineNuxtPlugin', (plugin: unknown) => plugin)
-const { default: apiPlugin } = await import('@/plugins/api')
-
-interface ApiClientOptions {
-	onRequest: (context: { options: { headers: Headers } }) => void
-}
-
-const createApiPlugin = async (cookie?: string, serverApiUrl = '') => {
-	const api = vi.fn()
-	const create = vi.fn<(options: ApiClientOptions) => typeof api>(() => api)
-	vi.stubGlobal('useRequestHeaders', () => (cookie ? { cookie } : {}))
-	vi.stubGlobal('useRuntimeConfig', () => ({
-		apiUrl: serverApiUrl,
-		public: { apiUrl: 'https://api.example.test' },
-	}))
-	vi.stubGlobal('$fetch', { create })
-	const result = await apiPlugin({} as Parameters<typeof apiPlugin>[0])
-
-	return { api, create, result }
-}
-
-it('provides an API client configured with the runtime URL and session credentials', async () => {
-	vi.stubEnv('SSR', true)
-	const { api, create, result } = await createApiPlugin()
-	expect(create).toHaveBeenCalledExactlyOnceWith(
-		expect.objectContaining({
-			baseURL: 'https://api.example.test',
-			credentials: 'include',
-		}),
-	)
-	expect(result).toEqual({ provide: { api } })
-})
-
-it('uses the internal API URL during server rendering', async () => {
-	vi.stubEnv('SSR', true)
-	const { create } = await createApiPlugin(undefined, 'http://backend:8000')
-
-	expect(create).toHaveBeenCalledExactlyOnceWith(
-		expect.objectContaining({ baseURL: 'http://backend:8000' }),
-	)
-})
-
-it('uses the public API URL in the browser even when an internal URL is configured', async () => {
-	vi.stubEnv('SSR', false)
-	const { create } = await createApiPlugin(undefined, 'http://backend:8000')
-
-	expect(create).toHaveBeenCalledExactlyOnceWith(
-		expect.objectContaining({ baseURL: 'https://api.example.test' }),
-	)
-})
-
-it('forwards the request cookie to the API client', async () => {
-	const { create } = await createApiPlugin('session=abc')
-	const headers = new Headers()
-	const options = create.mock.calls[0]?.[0]
-
-	expect(options).toBeDefined()
-	options?.onRequest({ options: { headers } })
-
-	expect(headers.get('cookie')).toBe('session=abc')
-})
-
-it('does not add a cookie header when the request has no cookie', async () => {
-	const { create } = await createApiPlugin()
-	const headers = new Headers()
-	const options = create.mock.calls[0]?.[0]
-
-	expect(options).toBeDefined()
-	options?.onRequest({ options: { headers } })
-
-	expect(headers.has('cookie')).toBe(false)
-})
+it.each([
+	[true, 'http://backend:8000', 'http://backend:8000'],
+	[true, '', 'https://api.example.test'],
+	[false, 'http://backend:8000', 'https://api.example.test'],
+])(
+	'configures the API client for the runtime',
+	async (server, internalUrl, expected) => {
+		if (server) process.env.SSR = '1'
+		else delete process.env.SSR
+		const api = mock()
+		const create = mock()
+		create.mockReturnValue(api)
+		Object.assign(globalThis, {
+			useRuntimeConfig: () => ({
+				apiUrl: internalUrl,
+				public: { apiUrl: 'https://api.example.test' },
+			}),
+			useRequestHeaders: () => ({}),
+			$fetch: { create },
+		})
+		const result = await apiPlugin({} as Parameters<typeof apiPlugin>[0])
+		expect(create).toHaveBeenCalledWith(
+			expect.objectContaining({ baseURL: expected, credentials: 'include' }),
+		)
+		expect(result).toHaveProperty('provide.api', api)
+	},
+)
+it.each([undefined, 'session=abc'])(
+	'forwards a supplied cookie',
+	async (cookie) => {
+		let onRequest!: (context: { options: { headers: Headers } }) => void
+		Object.assign(globalThis, {
+			useRuntimeConfig: () => ({ apiUrl: '', public: { apiUrl: '/api' } }),
+			useRequestHeaders: () => ({ cookie }),
+			$fetch: {
+				create: (options: { onRequest: typeof onRequest }) => {
+					onRequest = options.onRequest
+				},
+			},
+		})
+		await apiPlugin({} as Parameters<typeof apiPlugin>[0])
+		const headers = new Headers()
+		onRequest({ options: { headers } })
+		expect(headers.get('cookie')).toBe(cookie ?? null)
+	},
+)

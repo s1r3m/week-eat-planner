@@ -8,30 +8,13 @@
 		success: []
 	}>()
 
-	const {
-		email,
-		errors,
-		handleSubmit,
-		isLoading,
-		login,
-		meta,
-		password,
-		serverError,
-	} = useLoginForm()
-
+	const { clearError, errors, form, isLoading, login, serverError } =
+		useLoginForm()
 	const formId = useId()
-	const revealed = ref<boolean>(false)
-
-	const onSubmit = handleSubmit(async (values) => {
-		try {
-			await login(values)
-		} catch {
-			// The form displays the error set by useLoginForm.
-			return
-		}
-
-		emits('success')
-	})
+	const revealed = ref(false)
+	const onSubmit = async () => {
+		if (await login()) emits('success')
+	}
 </script>
 
 <template>
@@ -50,20 +33,22 @@
 			/>
 
 			<BaseInput
-				v-model="email"
+				v-model="form.email"
 				label="Email"
 				name="email"
 				placeholder="Enter email"
 				:error="errors.email"
+				@update:model-value="clearError('email')"
 			/>
 
 			<BaseInput
-				v-model="password"
+				v-model="form.password"
 				label="Password"
 				name="password"
 				:type="revealed ? 'text' : 'password'"
 				placeholder="Enter password"
 				:error="errors.password"
+				@update:model-value="clearError('password')"
 			>
 				<template #icon-right>
 					<BaseButton
@@ -83,7 +68,7 @@
 
 			<BaseButton
 				type="submit"
-				:disabled="!meta.valid || isLoading"
+				:disabled="isLoading"
 			>
 				{{ isLoading ? 'Logging in... ' : 'Login' }}
 			</BaseButton>

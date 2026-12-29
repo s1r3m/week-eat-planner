@@ -1,18 +1,10 @@
 <script setup lang="ts">
-	import type { MealSlot, MealType, WeekFull } from '@/modules/weeks/types'
+	import type { WeekFull } from '@/modules/weeks/types'
 
 	import SlotCard from '@/modules/weeks/ui/SlotCard.vue'
+	import { sortMealSlots } from '@/modules/weeks/utils/sortMealSlots'
 
 	defineProps<{ week: WeekFull }>()
-
-	const mealTypeOrder: MealType[] = ['BREAKFAST', 'LUNCH', 'SNACK', 'DINNER']
-
-	const sortSlots = (slots: MealSlot[]) => {
-		return [...slots].toSorted(
-			(a, b) =>
-				mealTypeOrder.indexOf(a.meal_type) - mealTypeOrder.indexOf(b.meal_type),
-		)
-	}
 </script>
 
 <template>
@@ -32,7 +24,7 @@
 				class="meal-slot-grid__day-block"
 			>
 				<SlotCard
-					v-for="slot in sortSlots(day.slots)"
+					v-for="slot in sortMealSlots(day.slots)"
 					:key="slot.id"
 					:meal-slot="slot"
 				/>

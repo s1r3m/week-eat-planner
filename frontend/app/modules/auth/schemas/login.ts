@@ -1,5 +1,3 @@
-import { toTypedSchema } from '@vee-validate/zod'
-import { useField, useForm } from 'vee-validate'
 import * as z from 'zod'
 
 export const schema = z.object({
@@ -15,18 +13,3 @@ export const schema = z.object({
 })
 
 export type LoginForm = z.infer<typeof schema>
-
-export const useLoginValidation = () => {
-	const { errors, handleSubmit, meta } = useForm({
-		initialValues: {
-			email: '',
-			password: '',
-		},
-		validationSchema: toTypedSchema(schema),
-	})
-
-	const { value: email } = useField<LoginForm['email']>('email')
-	const { value: password } = useField<LoginForm['password']>('password')
-
-	return { email, errors, handleSubmit, meta, password }
-}

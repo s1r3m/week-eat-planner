@@ -3,20 +3,9 @@
 
 	import BaseAlertDialog from '@/common/ui/BaseAlertDialog.vue'
 	import BaseButton from '@/common/ui/BaseButton.vue'
-	import { deleteWeekMutation } from '@/modules/weeks/api/weeksApi'
-	import { useWeekDeleteDialog } from '@/modules/weeks/composables/useWeekDeleteDialog'
+	import { useWeekDeleteConfirmation } from '@/modules/weeks/composables/useWeekDeleteConfirmation'
 
-	const { close, isOpen, week } = useWeekDeleteDialog()
-	const { mutate: remove, isLoading } = deleteWeekMutation()
-
-	const onConfirm = async () => {
-		if (!week.value) return
-
-		remove(week.value.id)
-		close()
-
-		await navigateTo({ name: 'my-weeks' })
-	}
+	const { confirm, isLoading, isOpen, week } = useWeekDeleteConfirmation()
 </script>
 
 <template>
@@ -32,7 +21,7 @@
 		<BaseButton
 			variant="danger"
 			:disabled="isLoading"
-			@click="onConfirm"
+			@click="confirm"
 		>
 			{{ isLoading ? 'Deleting...' : 'Yes' }}
 		</BaseButton>

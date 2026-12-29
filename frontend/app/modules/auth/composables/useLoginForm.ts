@@ -1,40 +1,27 @@
-import type { LoginForm } from '@/modules/auth/schemas/login'
-import type { LoginPayload } from '@/modules/auth/types'
-
 import { loginMutation } from '@/modules/auth/api/authApi'
-import { useLoginValidation } from '@/modules/auth/schemas/login'
+import { useAuthFormValidation } from '@/modules/auth/composables/useAuthFormValidation'
+import { schema } from '@/modules/auth/schemas/login'
 import { getFormErrorMessage } from '@/modules/auth/utils/formError'
 
 export const useLoginForm = () => {
-	const { email, errors, handleSubmit, meta, password } = useLoginValidation()
-	const { isLoading, mutateAsync: loginRequest } = loginMutation()
-
+	const form = reactive({ email: '', password: '' })
+	const { clearError, errors, validate } = useAuthFormValidation(schema)
+	const { isLoading, mutateAsync: request } = loginMutation()
 	const serverError = ref<null | string>(null)
 
-	const login = async (form: LoginForm) => {
+	const login = async () => {
+		const data = validate(form)
+		if (!data) return false
 		serverError.value = null
-
 		try {
-			await loginRequest({
-				email: form.email,
-				password: form.password,
-			} satisfies LoginPayload)
+			await request(data)
+			return true
 		} catch (error) {
-			password.value = ''
-
+			form.password = ''
 			serverError.value = getFormErrorMessage(error)
-			throw error
+			return false
 		}
 	}
 
-	return {
-		email,
-		errors,
-		handleSubmit,
-		isLoading,
-		login,
-		meta,
-		password,
-		serverError,
-	}
+	return { clearError, errors, form, isLoading, login, serverError }
 }

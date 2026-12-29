@@ -181,7 +181,8 @@ export default withNuxt(
 				'import-x/resolver-next': [
 					createTypeScriptImportResolver({
 						alwaysTryTypes: true,
-						project: ['./.nuxt/tsconfig.app.json'],
+						bun: true,
+						project: './tsconfig.tests.json',
 					}),
 				],
 			},

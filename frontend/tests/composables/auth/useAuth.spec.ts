@@ -1,38 +1,44 @@
-import { flushPromises } from '@vue/test-utils'
-import { beforeEach, expect, it, vi } from 'vitest'
+/* eslint-disable camelcase -- Backend schemas use snake_case. */
+import { beforeEach, expect, it, mock } from 'bun:test'
+
+import type { UserData } from '@/modules/auth/types'
 
 import { useAuth } from '@/modules/auth/composables/useAuth'
-import { AUTH_KEY } from '@/modules/auth/constants'
 
-import { mountComposable } from '../../helpers/composable'
-import { user } from '../../helpers/fixtures'
-
-const api = vi.fn()
+const refresh = mock()
+const state = {
+	data: ref<null | UserData>(null),
+	status: ref('pending'),
+	error: ref<Error | null>(null),
+	refresh,
+}
 beforeEach(() => {
-	api.mockReset()
-	vi.stubGlobal('useNuxtApp', () => ({ $api: api }))
+	state.data.value = null
+	state.status.value = 'pending'
+	state.error.value = null
+	refresh.mockReset().mockResolvedValue({ data: null, error: null })
+	Object.assign(globalThis, { useQuery: () => state })
 })
-
-it('transitions from pending to authenticated and shares cached user data', async () => {
-	const response = Promise.withResolvers<typeof user>()
-	api.mockReturnValue(response.promise)
-	const { result, cache } = mountComposable(useAuth)
-	expect(result.authState.value).toBe('pending')
-	response.resolve(user)
-	await flushPromises()
-	expect(result.authState.value).toBe('authenticated')
-	expect(await result.getResolvedUser()).toEqual(user)
-	expect(api).toHaveBeenCalledExactlyOnceWith('/user')
-	cache.setQueryData(AUTH_KEY.user(), null)
-	expect(result.authState.value).toBe('guest')
-	expect(await result.getResolvedUser()).toBeNull()
-})
-
-it('exposes authentication failures as an error and rejects resolution', async () => {
-	const error = new Error('Unauthorized')
-	api.mockRejectedValue(error)
-	const { result } = mountComposable(useAuth)
-	await expect(result.getResolvedUser()).rejects.toBe(error)
-	expect(result.authState.value).toBe('error')
-	expect(result.error.value).toBe(error)
+it('derives pending, guest, authenticated and error states', async () => {
+	const auth = useAuth()
+	expect(auth.authState.value).toBe('pending')
+	state.status.value = 'success'
+	expect(auth.authState.value).toBe('guest')
+	state.data.value = {
+		id: 'user-1',
+		email: 'test@example.com',
+		username: 'Tester',
+		is_email_verified: true,
+		avatar_url: null,
+		oauth_provider: null,
+	}
+	expect(auth.authState.value).toBe('authenticated')
+	refresh.mockResolvedValueOnce({ data: state.data.value, error: null })
+	expect(await auth.getResolvedUser()).toEqual(state.data.value)
+	expect(await auth.getResolvedUser()).toBeNull()
+	const error = new Error('offline')
+	state.error.value = error
+	expect(auth.authState.value).toBe('error')
+	refresh.mockResolvedValueOnce({ error })
+	await expect(auth.getResolvedUser()).rejects.toBe(error)
 })
