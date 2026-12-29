@@ -42,7 +42,7 @@
 	color: var(--danger);
 
 	&:hover {
-		background-color: var(--bg-red-hover);
+		background-color: color-mix(in srgb, var(--danger) 5%, transparent);
 	}
 }
 

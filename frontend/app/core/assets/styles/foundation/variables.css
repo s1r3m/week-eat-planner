@@ -12,7 +12,7 @@ html.dark {
 
 :root {
 	/* Font */
-	--font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+	--font-family: 'Manrope Variable', system-ui, -apple-system, sans-serif;
 
 	/* Brand / Primary */
 	--brand-primary: light-dark(rgb(34 171 158 / 100%), rgb(74 207 191 / 100%));
