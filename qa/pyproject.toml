@@ -6,10 +6,10 @@ requires-python = ">=3.14,<3.15"
 dependencies = [
     "pytest==9.1.*",
     "ruff==0.17.*",
-    "mypy==2.4.*",
     "httpx==0.28.*",
     "loguru>=0.8.0",
     "allure-pytest>=2.14.0,<3",
+    "ty>=1.5.0",
 ]
 
 [tool.ruff]
@@ -33,30 +33,18 @@ filterwarnings = [
 ]
 addopts = "--tb=short -vv"
 
-[tool.mypy]
-python_version = "3.14"
+[tool.ty.environment]
+python-version = "3.14"
 
+[tool.ty.src]
 exclude = [
-    '/test_.*',
+    "**/test_*.py",
 ]
 
-ignore_missing_imports = true
-show_column_numbers = true
-show_absolute_path = true
-
-allow_redefinition = true
-no_implicit_reexport = true
-strict_equality = true
-
-disallow_untyped_defs = true
-disallow_incomplete_defs = true
-disallow_untyped_calls = true
-
-warn_unused_ignores = true
-warn_unused_configs = true
-warn_incomplete_stub = true
-warn_redundant_casts = true
-warn_unreachable = true
-show_error_codes = true
-
-no_implicit_optional = true
+[tool.ty.rules]
+import-not-found = "ignore"
+redundant-cast = "error"
+redundant-condition = "error"
+redundant-condition-strict = "error"
+unused-ignore-comment = "error"
+unused-type-ignore-comment = "error"

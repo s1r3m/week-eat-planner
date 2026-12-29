@@ -84,7 +84,7 @@ in:
 lint: $(VENV_ACTIVATE)
 	ruff check $(PROJECT_PATH)/qa
 	ruff format $(PROJECT_PATH)/qa --diff
-	mypy --config-file $(PROJECT_PATH)/qa/pyproject.toml $(PROJECT_PATH)/qa
+	ty check --project $(PROJECT_PATH)/qa
 
 ## @Checks Run code formatter.
 style: $(VENV_ACTIVATE)
