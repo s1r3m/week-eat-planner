@@ -195,3 +195,13 @@ class WepApiClient(BaseApiClient):
             cookies={AUTH_SESSION: session or ''},
             expected_status_code=HTTPStatus.NO_CONTENT,
         )
+
+    @allure.step
+    def patch_week(self, session: str, week_id: str, name: str) -> Response:
+        return self._call(
+            method=HTTPMethod.PATCH,
+            url=self.WEEK_TPL.format(week_id),
+            cookies={AUTH_SESSION: session or ''},
+            json={'name': name},
+            expected_status_code=HTTPStatus.OK,
+        )
