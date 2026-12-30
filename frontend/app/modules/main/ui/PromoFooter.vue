@@ -1,5 +1,5 @@
 <template>
-	<footer class="guest-footer">
+	<footer class="promo-footer">
 		<p>© 2026 Week Eat Planner</p>
 
 		<p class="text-secondary">
@@ -10,7 +10,7 @@
 </template>
 
 <style scoped>
-	.guest-footer {
+	.promo-footer {
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
@@ -21,7 +21,7 @@
 	}
 
 	@media (--mobile) {
-		.guest-footer {
+		.promo-footer {
 			flex-direction: column;
 			justify-content: center;
 			gap: var(--space-4);

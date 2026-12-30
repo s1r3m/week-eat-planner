@@ -1,9 +1,5 @@
-import type { RouteLocationRaw } from 'vue-router'
-
 export interface NavLink {
-	child?: NavLink[]
-	icon?: string
-	id: string
+	icon: string
 	title: string
-	to: RouteLocationRaw
+	to: string
 }

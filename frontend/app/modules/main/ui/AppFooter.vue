@@ -1,22 +1,24 @@
-<template>
-	<footer class="guest-footer">
-		<p>© 2026 Week Eat Planner</p>
+<script setup lang="ts">
+	import AppNavigation from '@/modules/main/ui/AppNavigation.vue'
+</script>
 
-		<p class="text-secondary">
-			Design by
-			<span class="text-primary">s1r3m</span>
-		</p>
+<template>
+	<footer class="app-footer">
+		<AppNavigation class="nav--mobile" />
 	</footer>
 </template>
 
 <style scoped>
-	.guest-footer {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		padding: var(--space-4);
-		border-top: 1px solid var(--border);
-		color: var(--text-muted);
-		font-size: var(--text-12);
+	.app-footer {
+		display: none;
+	}
+
+	@media (--mobile) {
+		.app-footer {
+			display: flex;
+			justify-content: center;
+			width: 100%;
+			border-top: 1px solid var(--border);
+		}
 	}
 </style>

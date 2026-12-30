@@ -2,16 +2,21 @@
 	import LoadingSpinner from '@/common/ui/LoadingSpinner.vue'
 	import { getUser } from '@/modules/auth/api/authApi'
 	import AppLogo from '@/modules/main/ui/AppLogo.vue'
+	import AppNavigation from '@/modules/main/ui/AppNavigation.vue'
 	import UserMenu from '@/modules/user/ui/UserMenu.vue'
 
 	const { data: user, isLoading } = getUser()
 </script>
 
 <template>
-	<header class="guest-header">
-		<AppLogo />
+	<header class="app-header">
+		<div class="app-header__left">
+			<AppLogo />
 
-		<div class="guest-header__controls-wrapper">
+			<AppNavigation class="nav--desktop" />
+		</div>
+
+		<div class="app-header__controls-wrapper">
 			<LoadingSpinner v-if="isLoading" />
 
 			<UserMenu
@@ -23,20 +28,26 @@
 </template>
 
 <style scoped>
-	.guest-header {
+	.app-header {
 		display: flex;
 		position: sticky;
 		z-index: 1;
+		top: 0;
 		align-items: center;
 		justify-content: space-between;
 		height: var(--header-height);
 		padding: var(--space-4) var(--space-4);
 		border-bottom: 1px solid var(--border);
-		inset: 0;
 		backdrop-filter: blur(var(--blur));
 	}
 
-	.guest-header__controls-wrapper {
+	.app-header__left {
+		display: flex;
+		align-items: center;
+		gap: var(--space-4);
+	}
+
+	.app-header__controls-wrapper {
 		display: flex;
 		align-items: center;
 		gap: var(--space-2);

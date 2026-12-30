@@ -35,17 +35,18 @@ beforeEach(() => {
 		useMutation: () => ({ mutateAsync: logout, isLoading: ref(false) }),
 	})
 })
-it('derives navigation links directly from the weeks data', () => {
-	const weeks = ref<undefined | { id: string; name: string }[]>(undefined)
-	Object.assign(globalThis, { useQuery: () => ({ data: weeks }) })
+it('provides the application navigation links', () => {
 	const { navLinks } = useAppNavigation()
-	expect(navLinks.value[0]?.child).toBeUndefined()
-	weeks.value = [{ id: 'week-1', name: 'Week' }]
-	expect(navLinks.value[0]?.child).toEqual([
+	expect(navLinks.value).toEqual([
 		{
-			id: 'week-1',
-			title: 'Week',
-			to: { name: 'weeks-id', params: { id: 'week-1' } },
+			icon: 'lucide:calendar-days',
+			title: 'My Weeks',
+			to: 'my-weeks',
+		},
+		{
+			icon: 'lucide:utensils',
+			title: 'My Recipes',
+			to: 'my-recipes',
 		},
 	])
 })

@@ -27,15 +27,6 @@
 			Edit
 		</DropdownMenuItem>
 
-		<DropdownMenuItem
-			class="dropdown__item"
-			disabled
-		>
-			<Icon name="lucide:copy" />
-
-			Duplicate
-		</DropdownMenuItem>
-
 		<DropdownMenuSeparator class="dropdown__separator" />
 
 		<DropdownMenuItem

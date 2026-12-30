@@ -4,7 +4,7 @@
 </script>
 
 <template>
-	<header class="guest-header">
+	<header class="promo-header">
 		<AppLogo />
 
 		<AppAuthControls />
@@ -12,7 +12,7 @@
 </template>
 
 <style scoped>
-	.guest-header {
+	.promo-header {
 		display: flex;
 		position: sticky;
 		z-index: 1;
