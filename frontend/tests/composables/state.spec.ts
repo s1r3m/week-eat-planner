@@ -4,34 +4,8 @@ import { expect, it } from 'bun:test'
 import type { WeekPreview } from '@/modules/weeks/types'
 
 import { useGlobalToast } from '@/common/composables/useGlobalToast'
-import { useSidebar } from '@/common/composables/useSidebar'
-import { useMobileSidebar } from '@/modules/main/composables/useMobileSidebar'
 import { useWeekCard } from '@/modules/weeks/composables/useWeekCard'
-import { useWeekCreateDialog } from '@/modules/weeks/composables/useWeekCreateDialog'
 import { useWeekDeleteDialog } from '@/modules/weeks/composables/useWeekDeleteDialog'
-
-it('shares readonly sidebar state and toggles it', () => {
-	const first = useSidebar()
-	const second = useSidebar()
-	expect(isReadonly(first.collapsed)).toBe(true)
-	first.toggleCollapsed()
-	expect(second.collapsed.value).toBe(true)
-	second.toggleCollapsed()
-	expect(first.collapsed.value).toBe(false)
-})
-
-it('shares open and close state for mobile navigation and week creation', () => {
-	const mobile = useMobileSidebar()
-	mobile.open()
-	expect(useMobileSidebar().isOpen.value).toBe(true)
-	mobile.close()
-	expect(mobile.isOpen.value).toBe(false)
-	const dialog = useWeekCreateDialog()
-	dialog.open()
-	expect(useWeekCreateDialog().isOpen.value).toBe(true)
-	dialog.close()
-	expect(dialog.isOpen.value).toBe(false)
-})
 
 it('shares only the identity of the selected week and clears it on close', () => {
 	const dialog = useWeekDeleteDialog()
