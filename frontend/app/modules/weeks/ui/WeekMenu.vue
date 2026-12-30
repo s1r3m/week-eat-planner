@@ -28,9 +28,8 @@
 		</DropdownMenuItem>
 
 		<DropdownMenuItem
-			class="dropdown__item dropdown__item--disabled"
+			class="dropdown__item"
 			disabled
-			@click.prevent=""
 		>
 			<Icon name="lucide:copy" />
 

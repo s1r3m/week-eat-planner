@@ -1,40 +1,24 @@
 <script setup lang="ts">
-	import BaseButton from '@/common/ui/BaseButton.vue'
-	import { useMobileSidebar } from '@/modules/main/composables/useMobileSidebar'
-	import AppAuthControls from '@/modules/main/ui/AppAuthControls.vue'
+	import LoadingSpinner from '@/common/ui/LoadingSpinner.vue'
+	import { getUser } from '@/modules/auth/api/authApi'
 	import AppLogo from '@/modules/main/ui/AppLogo.vue'
-	import GuestMobileSidePanel from '@/modules/main/ui/GuestMobileSidePanel.vue'
-	import ModeSwitch from '@/modules/main/ui/ModeSwitch.vue'
+	import UserMenu from '@/modules/user/ui/UserMenu.vue'
 
-	const { close, open } = useMobileSidebar()
+	const { data: user, isLoading } = getUser()
 </script>
 
 <template>
 	<header class="guest-header">
-		<AppLogo @navigate="close" />
+		<AppLogo />
 
 		<div class="guest-header__controls-wrapper">
-			<ModeSwitch />
+			<LoadingSpinner v-if="isLoading" />
 
-			<AppAuthControls
-				class="guest-header__controls"
-				@navigate="close"
+			<UserMenu
+				v-else
+				:user="user!"
 			/>
-
-			<BaseButton
-				class="guest-header__mobile-menu"
-				variant="icon"
-				aria-label="Open mobile menu"
-				@click="open"
-			>
-				<Icon
-					name="lucide:menu"
-					:size="24"
-				/>
-			</BaseButton>
 		</div>
-
-		<GuestMobileSidePanel />
 	</header>
 </template>
 
@@ -42,11 +26,11 @@
 	.guest-header {
 		display: flex;
 		position: sticky;
-		z-index: 2;
+		z-index: 1;
 		align-items: center;
 		justify-content: space-between;
 		height: var(--header-height);
-		padding: var(--space-4) var(--space-1);
+		padding: var(--space-4) var(--space-4);
 		border-bottom: 1px solid var(--border);
 		inset: 0;
 		backdrop-filter: blur(var(--blur));
@@ -56,19 +40,5 @@
 		display: flex;
 		align-items: center;
 		gap: var(--space-2);
-	}
-
-	.guest-header__mobile-menu {
-		display: none;
-	}
-
-	@media (--mobile) {
-		.guest-header__mobile-menu {
-			display: flex;
-		}
-
-		.guest-header__controls {
-			display: none;
-		}
 	}
 </style>

@@ -37,7 +37,7 @@
 				v-model="form.username"
 				label="Username"
 				placeholder="Enter username"
-				autocomplete="username"
+				autocomplete="given-name"
 				:error="errors.username"
 				@update:model-value="clearError('username')"
 			/>
@@ -46,6 +46,7 @@
 				v-model="form.email"
 				label="Email"
 				autocomplete="email"
+				mode="email"
 				placeholder="Enter email"
 				:error="errors.email"
 				@update:model-value="clearError('email')"

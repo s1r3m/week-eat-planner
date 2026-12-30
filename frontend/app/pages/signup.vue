@@ -4,6 +4,7 @@
 
 	definePageMeta({
 		auth: 'guest',
+		layout: 'promo',
 	})
 
 	const onSuccess = async () => {

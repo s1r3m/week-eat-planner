@@ -5,6 +5,7 @@
 
 	definePageMeta({
 		auth: 'guest',
+		layout: 'promo',
 	})
 
 	const route = useRoute()

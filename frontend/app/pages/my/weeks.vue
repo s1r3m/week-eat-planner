@@ -15,6 +15,7 @@
 
 	definePageMeta({
 		auth: 'required',
+		layout: 'default',
 	})
 
 	const { data: weeks, error, refresh } = useQuery(getWeeks())

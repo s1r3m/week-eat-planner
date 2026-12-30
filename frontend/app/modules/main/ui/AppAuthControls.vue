@@ -2,12 +2,7 @@
 	import BaseButton from '@/common/ui/BaseButton.vue'
 	import { useAuthControls } from '@/modules/main/composables/useAuthControls'
 
-	const emits = defineEmits<{
-		navigate: []
-	}>()
-
-	const { isLoading, showLogin, showSignup, showLogout, navigate, onLogout } =
-		useAuthControls(() => emits('navigate'))
+	const { showLogin, showSignup } = useAuthControls()
 </script>
 
 <template>
@@ -15,25 +10,16 @@
 		<BaseButton
 			v-if="showLogin"
 			variant="secondary"
-			@click="navigate('login')"
+			@click="navigateTo({ name: 'login' })"
 		>
 			Login
 		</BaseButton>
 
 		<BaseButton
 			v-if="showSignup"
-			@click="navigate('signup')"
+			@click="navigateTo({ name: 'signup' })"
 		>
 			Register
-		</BaseButton>
-
-		<BaseButton
-			v-if="showLogout"
-			variant="danger"
-			:disabled="isLoading"
-			@click="onLogout"
-		>
-			{{ isLoading ? 'Logging out...' : 'Logout' }}
 		</BaseButton>
 	</div>
 </template>

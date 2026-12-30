@@ -1,6 +1,6 @@
 <script setup lang="ts">
-	import AppFooter from '@/modules/main/ui/AppFooter.vue'
 	import AppHeader from '@/modules/main/ui/AppHeader.vue'
+	import AppFooter from '@/modules/main/ui/PromoFooter.vue'
 </script>
 
 <template>

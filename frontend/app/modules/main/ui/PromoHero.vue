@@ -55,6 +55,7 @@
 		align-items: start;
 		justify-content: center;
 		gap: var(--space-8);
+		margin-top: var(--space-4);
 	}
 
 	.hero__controls {

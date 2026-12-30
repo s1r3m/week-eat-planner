@@ -1,4 +1,5 @@
 <script setup lang="ts">
+	type InputMode = 'email' | 'numeric' | 'text'
 	type InputType = 'number' | 'password' | 'text'
 
 	const props = withDefaults(
@@ -7,7 +8,7 @@
 			error?: string
 			id?: string
 			label: string
-			min?: number
+			mode?: InputMode
 			placeholder?: string
 			type?: InputType
 		}>(),
@@ -37,7 +38,6 @@
 				:type="type"
 				:autocomplete="autocomplete"
 				:placeholder="placeholder"
-				:min="min"
 			/>
 
 			<slot name="icon-right"></slot>

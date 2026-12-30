@@ -1,10 +1,10 @@
 .dropdown {
 	display: flex;
-	z-index: 5;
 	flex-direction: column;
+	min-width: 17rem;
 	padding: var(--space-2);
 	border: 1px solid var(--border);
-	border-radius: var(--radius-md);
+	border-radius: var(--radius-lg);
 	background-color: var(--bg-elevated);
 	color: var(--text);
 }
@@ -16,17 +16,22 @@
 	padding: var(--space-4);
 	transition: background-color var(--duration-fast);
 	border-radius: var(--radius-md);
+	color: var(--text);
 	cursor: pointer;
 
-	&:hover {
+	&:where(:not([data-disabled])):hover {
 		background-color: color-mix(in srgb, var(--brand-primary) 10%, transparent);
+	}
+
+	&[data-disabled] {
+		@mixin control-disabled;
 	}
 }
 
 .dropdown__separator {
 	height: 1px;
 	margin: var(--space-2) 0;
-	background-color: var(--bg);
+	background-color: var(--border);
 }
 
 .dropdown__item--selected {
@@ -41,11 +46,7 @@
 .dropdown__item--danger {
 	color: var(--danger);
 
-	&:hover {
+	&:not(:disabled):hover {
 		background-color: color-mix(in srgb, var(--danger) 5%, transparent);
 	}
-}
-
-.dropdown__item--disabled {
-	@mixin control-disabled;
 }

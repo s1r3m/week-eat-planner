@@ -23,7 +23,7 @@
 				class="dropdown"
 				:align="align ?? 'end'"
 				:class="contentClass"
-				:side-offset="8"
+				:side-offset="12"
 			>
 				<slot></slot>
 			</DropdownMenuContent>

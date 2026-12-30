@@ -3,12 +3,11 @@
 
 	definePageMeta({
 		auth: 'public',
+		layout: 'promo',
 		redirectAuthenticated: true,
 	})
 </script>
 
 <template>
-	<div class="page-container">
-		<PromoHero />
-	</div>
+	<PromoHero />
 </template>
