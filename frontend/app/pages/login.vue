@@ -1,11 +1,17 @@
 <script setup lang="ts">
 	import AuthCard from '@/modules/auth/ui/AuthCard.vue'
 	import AuthLoginForm from '@/modules/auth/ui/AuthLoginForm.vue'
+	import { getRedirectTarget } from '@/modules/auth/utils/session'
 
 	definePageMeta({
 		auth: 'guest',
 		layout: 'promo',
 	})
+
+	const route = useRoute()
+	const onSuccess = async () => {
+		await navigateTo(getRedirectTarget(route.query.redirect))
+	}
 </script>
 
 <template>
@@ -14,7 +20,7 @@
 			header="Welcome back"
 			description="Login to your account"
 		>
-			<AuthLoginForm />
+			<AuthLoginForm @sucess="onSuccess" />
 		</AuthCard>
 	</div>
 </template>

@@ -9,6 +9,7 @@
 
 	import type { UserData } from '@/modules/auth/types'
 
+	import { useGlobalToast } from '@/common/composables/useGlobalToast'
 	import BaseButton from '@/common/ui/BaseButton.vue'
 	import BaseDropdown from '@/common/ui/BaseDropdown.vue'
 	import { logoutMutation } from '@/modules/auth/api/authApi'
@@ -19,10 +20,13 @@
 	}>()
 
 	const { mutateAsync: logout, isLoading } = logoutMutation()
+	const { show } = useGlobalToast()
 
 	const onLogout = async () => {
 		try {
 			await logout()
+		} catch {
+			show('Error during logout')
 		} finally {
 			await navigateTo({ name: 'index' })
 		}
@@ -44,7 +48,6 @@
 					/>
 
 					<AvatarFallback
-						v-else
 						class="user-menu__avatar-fallback"
 						:delay-ms="300"
 					>
@@ -81,6 +84,19 @@
 </template>
 
 <style scoped>
+	.user-menu__avatar {
+		width: 2.5rem;
+		height: 2.5rem;
+		overflow: hidden;
+		border-radius: var(--radius-full);
+	}
+
+	.user-menu__avatar-image {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
 	.user-menu__avatar-fallback {
 		display: flex;
 		align-items: center;

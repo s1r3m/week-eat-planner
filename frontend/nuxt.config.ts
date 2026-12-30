@@ -2,7 +2,7 @@ export default defineNuxtConfig({
 	app: {
 		head: {
 			htmlAttrs: { lang: 'en' },
-			title: 'Week Eat Planner :: dev',
+			title: 'Week Eat Planner',
 		},
 		pageTransition: {
 			name: 'fade',

@@ -4,18 +4,19 @@
 	import BaseInput from '@/common/ui/BaseInput.vue'
 	import { useLoginForm } from '@/modules/auth/composables/useLoginForm'
 
+	const emit = defineEmits<{
+		sucess: []
+	}>()
+
 	const { clearError, errors, form, isLoading, login, serverError } =
 		useLoginForm()
 	const formId = useId()
 
 	const onSubmit = async () => {
-		try {
-			await login()
-		} catch {
-			return
-		}
+		const result = await login()
+		if (!result) return
 
-		await navigateTo({ name: 'my-weeks' })
+		emit('sucess')
 	}
 </script>
 

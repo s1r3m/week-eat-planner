@@ -16,9 +16,16 @@
 	@media (--mobile) {
 		.app-footer {
 			display: flex;
+			position: fixed;
+			z-index: 1;
+			bottom: 0;
+			left: 50%;
 			justify-content: center;
-			width: 100%;
+			width: min(100%, var(--container-max-width));
+			padding-bottom: env(safe-area-inset-bottom);
+			transform: translateX(-50%);
 			border-top: 1px solid var(--border);
+			backdrop-filter: blur(var(--blur));
 		}
 	}
 </style>

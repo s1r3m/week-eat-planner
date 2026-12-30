@@ -17,15 +17,13 @@
 
 <style scoped>
 	.layout-container {
-		display: grid;
-		grid-template-rows: var(--header-height) minmax(0, 1fr) auto;
 		max-width: var(--container-max-width);
-		height: 100dvh;
 		margin: 0 auto;
 	}
 
 	.page {
-		min-height: 0;
-		overflow-y: auto;
+		@media (--mobile) {
+			padding-bottom: calc(var(--header-height) + env(safe-area-inset-bottom));
+		}
 	}
 </style>

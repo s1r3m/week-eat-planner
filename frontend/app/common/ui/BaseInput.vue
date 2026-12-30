@@ -19,6 +19,7 @@
 
 	const model = defineModel<number | string>({ default: '' })
 	const id = props.id ?? useId()
+	const errorId = `${id}-error`
 	const revealed = ref<boolean>(false)
 	const inputType = computed(() =>
 		props.type === 'password' && revealed.value ? 'text' : props.type,
@@ -46,7 +47,7 @@
 				:placeholder="placeholder"
 				:type="inputType"
 				:aria-invalid="!!error"
-				:aria-describedby="error ? `${id}-error` : undefined"
+				:aria-describedby="error ? errorId : undefined"
 			/>
 
 			<slot name="icon-right">
@@ -68,6 +69,7 @@
 
 		<small
 			v-if="error"
+			:id="errorId"
 			class="base-input__error"
 		>
 			{{ error }}

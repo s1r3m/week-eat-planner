@@ -1,6 +1,7 @@
 <script setup lang="ts">
 	import LoadingSpinner from '@/common/ui/LoadingSpinner.vue'
 	import { getUser } from '@/modules/auth/api/authApi'
+	import AppAuthControls from '@/modules/main/ui/AppAuthControls.vue'
 	import AppLogo from '@/modules/main/ui/AppLogo.vue'
 	import AppNavigation from '@/modules/main/ui/AppNavigation.vue'
 	import UserMenu from '@/modules/user/ui/UserMenu.vue'
@@ -20,9 +21,11 @@
 			<LoadingSpinner v-if="isLoading" />
 
 			<UserMenu
-				v-else
-				:user="user!"
+				v-else-if="user"
+				:user="user"
 			/>
+
+			<AppAuthControls v-else />
 		</div>
 	</header>
 </template>
