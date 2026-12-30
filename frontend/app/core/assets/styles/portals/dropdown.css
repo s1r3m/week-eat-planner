@@ -1,5 +1,6 @@
 .dropdown {
 	display: flex;
+	z-index: 1;
 	flex-direction: column;
 	min-width: 17rem;
 	padding: var(--space-2);

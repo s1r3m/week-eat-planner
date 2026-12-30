@@ -1,5 +1,11 @@
 <script setup lang="ts">
-	import { DropdownMenuItem, DropdownMenuSeparator } from 'reka-ui'
+	import {
+		AvatarFallback,
+		AvatarImage,
+		AvatarRoot,
+		DropdownMenuItem,
+		DropdownMenuSeparator,
+	} from 'reka-ui'
 
 	import type { UserData } from '@/modules/auth/types'
 
@@ -30,19 +36,21 @@
 				variant="icon"
 				:style="{ padding: 0 }"
 			>
-				<img
-					v-if="user && user.avatar_url"
-					class="user-menu__avatar"
-					:src="user.avatar_url ?? ''"
-					alt="user menu"
-				/>
+				<AvatarRoot class="user-menu__avatar">
+					<AvatarImage
+						v-if="user && user.avatar_url"
+						:src="user.avatar_url"
+						alt="user menu"
+					/>
 
-				<div
-					v-else
-					class="user-menu__avatar-fallback"
-				>
-					{{ user?.username[0]?.toUpperCase() ?? '' }}
-				</div>
+					<AvatarFallback
+						v-else
+						class="user-menu__avatar-fallback"
+						:delay-ms="300"
+					>
+						{{ user?.username[0]?.toUpperCase() ?? '' }}
+					</AvatarFallback>
+				</AvatarRoot>
 			</BaseButton>
 		</template>
 

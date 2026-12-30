@@ -4,16 +4,18 @@
 	import BaseInput from '@/common/ui/BaseInput.vue'
 	import { useLoginForm } from '@/modules/auth/composables/useLoginForm'
 
-	const emits = defineEmits<{
-		success: []
-	}>()
-
 	const { clearError, errors, form, isLoading, login, serverError } =
 		useLoginForm()
 	const formId = useId()
-	const revealed = ref(false)
+
 	const onSubmit = async () => {
-		if (await login()) emits('success')
+		try {
+			await login()
+		} catch {
+			return
+		}
+
+		await navigateTo({ name: 'my-weeks' })
 	}
 </script>
 
@@ -48,26 +50,11 @@
 				label="Password"
 				name="password"
 				autocomplete="current-password"
-				:type="revealed ? 'text' : 'password'"
+				type="password"
 				placeholder="Enter password"
 				:error="errors.password"
 				@update:model-value="clearError('password')"
-			>
-				<template #icon-right>
-					<BaseButton
-						class="auth-form__toggle-btn"
-						variant="icon"
-						aria-label="Toggle password visibility"
-						:aria-pressed="revealed"
-						@click="revealed = !revealed"
-					>
-						<Icon
-							:name="revealed ? 'lucide:eye' : 'lucide:eye-closed'"
-							:size="24"
-						/>
-					</BaseButton>
-				</template>
-			</BaseInput>
+			/>
 
 			<BaseButton
 				type="submit"
@@ -101,10 +88,6 @@
 		display: flex;
 		flex-direction: column;
 		gap: var(--space-4);
-	}
-
-	.auth-form__toggle-btn {
-		color: var(--text-muted);
 	}
 
 	.auth-form__link-wrapper {

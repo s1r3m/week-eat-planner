@@ -4,16 +4,18 @@
 	import BaseInput from '@/common/ui/BaseInput.vue'
 	import { useSignupForm } from '@/modules/auth/composables/useSignupForm'
 
-	const emits = defineEmits<{
-		success: []
-	}>()
-
 	const { clearError, errors, form, isLoading, register, serverError } =
 		useSignupForm()
 	const formId = useId()
-	const revealed = ref(false)
+
 	const onSubmit = async () => {
-		if (await register()) emits('success')
+		try {
+			await register()
+		} catch {
+			return
+		}
+
+		await navigateTo({ name: 'my-weeks' })
 	}
 </script>
 
@@ -37,7 +39,7 @@
 				v-model="form.username"
 				label="Username"
 				placeholder="Enter username"
-				autocomplete="given-name"
+				autocomplete="username"
 				:error="errors.username"
 				@update:model-value="clearError('username')"
 			/>
@@ -55,27 +57,12 @@
 			<BaseInput
 				v-model="form.password"
 				label="Password"
-				:type="revealed ? 'text' : 'password'"
+				type="password"
 				placeholder="Enter password"
 				autocomplete="new-password"
 				:error="errors.password"
 				@update:model-value="clearError('password')"
-			>
-				<template #icon-right>
-					<BaseButton
-						class="auth-form__toggle-btn"
-						variant="icon"
-						aria-label="Toggle password visibility"
-						:aria-pressed="revealed"
-						@click="revealed = !revealed"
-					>
-						<Icon
-							:name="revealed ? 'lucide:eye' : 'lucide:eye-closed'"
-							:size="24"
-						/>
-					</BaseButton>
-				</template>
-			</BaseInput>
+			/>
 
 			<BaseButton
 				type="submit"
@@ -109,10 +96,6 @@
 		display: flex;
 		flex-direction: column;
 		gap: var(--space-4);
-	}
-
-	.auth-form__toggle-btn {
-		color: var(--text-muted);
 	}
 
 	.auth-form__link-wrapper {

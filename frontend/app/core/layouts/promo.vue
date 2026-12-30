@@ -19,6 +19,8 @@
 	.layout-container {
 		display: grid;
 		grid-template-rows: min-content 1fr min-content;
+		max-width: var(--container-max-width);
 		height: 100dvh;
+		margin: 0 auto;
 	}
 </style>

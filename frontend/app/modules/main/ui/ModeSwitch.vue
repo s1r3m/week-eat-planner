@@ -1,15 +1,21 @@
 <script setup lang="ts">
+	import type { AcceptableValue } from 'reka-ui'
+
 	import { ToggleGroupItem, ToggleGroupRoot } from 'reka-ui'
 
 	const colorMode = useColorMode()
+	const onUpdatePreference = (value: AcceptableValue | AcceptableValue[]) => {
+		if (typeof value === 'string' && value) colorMode.preference = value
+	}
 </script>
 
 <template>
 	<ToggleGroupRoot
-		v-model="colorMode.preference"
 		class="theme-toggle"
+		:model-value="colorMode.preference"
 		type="single"
 		aria-label="Theme picker"
+		@update:model-value="onUpdatePreference"
 	>
 		<ToggleGroupItem
 			class="theme-toggle__item"

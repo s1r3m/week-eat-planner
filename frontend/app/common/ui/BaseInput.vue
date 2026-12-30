@@ -1,4 +1,6 @@
 <script setup lang="ts">
+	import BaseButton from '@/common/ui/BaseButton.vue'
+
 	type InputMode = 'email' | 'numeric' | 'text'
 	type InputType = 'number' | 'password' | 'text'
 
@@ -12,11 +14,15 @@
 			placeholder?: string
 			type?: InputType
 		}>(),
-		{ autocomplete: 'off', placeholder: '', type: 'text' },
+		{ autocomplete: 'off', mode: 'text', placeholder: '', type: 'text' },
 	)
 
 	const model = defineModel<number | string>({ default: '' })
 	const id = props.id ?? useId()
+	const revealed = ref<boolean>(false)
+	const inputType = computed(() =>
+		props.type === 'password' && revealed.value ? 'text' : props.type,
+	)
 </script>
 
 <template>
@@ -35,12 +41,29 @@
 				:id="id"
 				v-model="model"
 				class="base-input__input"
-				:type="type"
 				:autocomplete="autocomplete"
+				:inputmode="mode"
 				:placeholder="placeholder"
+				:type="inputType"
+				:aria-invalid="!!error"
+				:aria-describedby="error ? `${id}-error` : undefined"
 			/>
 
-			<slot name="icon-right"></slot>
+			<slot name="icon-right">
+				<BaseButton
+					v-if="type == 'password'"
+					class="base-input__password-icon"
+					variant="icon"
+					aria-label="Toggle password visibility"
+					:aria-pressed="revealed"
+					@click="revealed = !revealed"
+				>
+					<Icon
+						:name="revealed ? 'lucide:eye' : 'lucide:eye-closed'"
+						:size="24"
+					/>
+				</BaseButton>
+			</slot>
 		</div>
 
 		<small
@@ -85,6 +108,10 @@
 		border: none;
 		outline: none;
 		background: transparent;
+	}
+
+	.base-input__password-icon {
+		color: var(--text-muted);
 	}
 
 	.base-input--disabled {

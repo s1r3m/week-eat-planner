@@ -19,7 +19,9 @@
 	.layout-container {
 		display: grid;
 		grid-template-rows: var(--header-height) minmax(0, 1fr) auto;
+		max-width: var(--container-max-width);
 		height: 100dvh;
+		margin: 0 auto;
 	}
 
 	.page {

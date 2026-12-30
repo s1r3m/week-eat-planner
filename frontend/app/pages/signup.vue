@@ -6,10 +6,6 @@
 		auth: 'guest',
 		layout: 'promo',
 	})
-
-	const onSuccess = async () => {
-		await navigateTo({ name: 'login' })
-	}
 </script>
 
 <template>
@@ -18,7 +14,7 @@
 			header="Join us"
 			description="Register your account"
 		>
-			<AuthSignupForm @success="onSuccess" />
+			<AuthSignupForm />
 		</AuthCard>
 	</div>
 </template>
