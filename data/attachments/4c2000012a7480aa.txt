@@ -1,5 +1,0 @@
-PATCH http://localhost:81/api/weeks/missing_id
-Headers:
-{'host': 'localhost:81', 'accept': '*/*', 'accept-encoding': 'gzip, deflate', 'connection': 'keep-alive', 'user-agent': 'python-httpx/0.28.1', 'cookie': 'wep_session=GhpKp1C8u6OLnEv531O83NMdr-A-gY_nVq8sGYBLFTk; wep_session=GhpKp1C8u6OLnEv531O83NMdr-A-gY_nVq8sGYBLFTk', 'content-length': '25', 'content-type': 'application/json'}
-Body:
-{"name":"new valid name"}
