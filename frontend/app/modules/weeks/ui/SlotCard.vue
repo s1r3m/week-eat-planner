@@ -69,7 +69,6 @@
 
 	.slot__bg {
 		position: absolute;
-		z-index: 0;
 		grid-area: 1 / 1;
 		transition: all var(--duration-base) ease;
 		inset: 0;
@@ -77,7 +76,6 @@
 		&::after {
 			content: '';
 			position: absolute;
-			z-index: 0;
 			background: rgb(255 255 255 / 50%);
 			pointer-events: none;
 			inset: 0;
@@ -108,7 +106,7 @@
 	}
 
 	.slot__portion {
-		z-index: 10;
+		z-index: 1;
 	}
 
 	.slot__portion-control {

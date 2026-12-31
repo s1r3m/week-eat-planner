@@ -35,7 +35,6 @@
 		display: flex;
 		align-items: center;
 		height: var(--header-height);
-		padding: 0 var(--space-2);
 		gap: var(--space-1);
 	}
 

@@ -7,7 +7,7 @@
 	<div class="layout-container">
 		<AppHeader />
 
-		<main>
+		<main class="page">
 			<slot></slot>
 		</main>
 
@@ -17,8 +17,13 @@
 
 <style scoped>
 	.layout-container {
-		display: grid;
-		grid-template-rows: min-content 1fr min-content;
-		height: 100dvh;
+		max-width: var(--container-max-width);
+		margin: 0 auto;
+	}
+
+	.page {
+		@media (--mobile) {
+			padding-bottom: calc(var(--header-height) + env(safe-area-inset-bottom));
+		}
 	}
 </style>

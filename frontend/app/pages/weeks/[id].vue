@@ -10,6 +10,7 @@
 
 	definePageMeta({
 		auth: 'public',
+		layout: 'default',
 	})
 
 	const route = useRoute()

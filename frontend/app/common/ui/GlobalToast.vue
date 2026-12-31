@@ -29,7 +29,7 @@
 	.global-toast {
 		display: flex;
 		position: fixed;
-		z-index: 100;
+		z-index: 1;
 		right: var(--space-5);
 		bottom: var(--space-5);
 		flex-direction: column;

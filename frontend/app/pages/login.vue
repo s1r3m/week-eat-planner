@@ -5,10 +5,10 @@
 
 	definePageMeta({
 		auth: 'guest',
+		layout: 'promo',
 	})
 
 	const route = useRoute()
-
 	const onSuccess = async () => {
 		await navigateTo(getRedirectTarget(route.query.redirect))
 	}
@@ -20,7 +20,7 @@
 			header="Welcome back"
 			description="Login to your account"
 		>
-			<AuthLoginForm @success="onSuccess" />
+			<AuthLoginForm @sucess="onSuccess" />
 		</AuthCard>
 	</div>
 </template>

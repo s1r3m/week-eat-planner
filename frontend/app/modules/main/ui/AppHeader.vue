@@ -1,74 +1,58 @@
 <script setup lang="ts">
-	import BaseButton from '@/common/ui/BaseButton.vue'
-	import { useMobileSidebar } from '@/modules/main/composables/useMobileSidebar'
+	import LoadingSpinner from '@/common/ui/LoadingSpinner.vue'
+	import { getUser } from '@/modules/auth/api/authApi'
 	import AppAuthControls from '@/modules/main/ui/AppAuthControls.vue'
 	import AppLogo from '@/modules/main/ui/AppLogo.vue'
-	import GuestMobileSidePanel from '@/modules/main/ui/GuestMobileSidePanel.vue'
-	import ModeSwitch from '@/modules/main/ui/ModeSwitch.vue'
+	import AppNavigation from '@/modules/main/ui/AppNavigation.vue'
+	import UserMenu from '@/modules/user/ui/UserMenu.vue'
 
-	const { close, open } = useMobileSidebar()
+	const { data: user, isLoading } = getUser()
 </script>
 
 <template>
-	<header class="guest-header">
-		<AppLogo @navigate="close" />
+	<header class="app-header">
+		<div class="app-header__left">
+			<AppLogo />
 
-		<div class="guest-header__controls-wrapper">
-			<ModeSwitch />
-
-			<AppAuthControls
-				class="guest-header__controls"
-				@navigate="close"
-			/>
-
-			<BaseButton
-				class="guest-header__mobile-menu"
-				variant="icon"
-				aria-label="Open mobile menu"
-				@click="open"
-			>
-				<Icon
-					name="lucide:menu"
-					:size="24"
-				/>
-			</BaseButton>
+			<AppNavigation class="nav--desktop" />
 		</div>
 
-		<GuestMobileSidePanel />
+		<div class="app-header__controls-wrapper">
+			<LoadingSpinner v-if="isLoading" />
+
+			<UserMenu
+				v-else-if="user"
+				:user="user"
+			/>
+
+			<AppAuthControls v-else />
+		</div>
 	</header>
 </template>
 
 <style scoped>
-	.guest-header {
+	.app-header {
 		display: flex;
 		position: sticky;
-		z-index: 2;
+		z-index: 1;
+		top: 0;
 		align-items: center;
 		justify-content: space-between;
 		height: var(--header-height);
-		padding: var(--space-4) var(--space-1);
+		padding: var(--space-4) var(--space-4);
 		border-bottom: 1px solid var(--border);
-		inset: 0;
 		backdrop-filter: blur(var(--blur));
 	}
 
-	.guest-header__controls-wrapper {
+	.app-header__left {
+		display: flex;
+		align-items: center;
+		gap: var(--space-4);
+	}
+
+	.app-header__controls-wrapper {
 		display: flex;
 		align-items: center;
 		gap: var(--space-2);
-	}
-
-	.guest-header__mobile-menu {
-		display: none;
-	}
-
-	@media (--mobile) {
-		.guest-header__mobile-menu {
-			display: flex;
-		}
-
-		.guest-header__controls {
-			display: none;
-		}
 	}
 </style>

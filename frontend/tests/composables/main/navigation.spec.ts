@@ -1,9 +1,8 @@
 /* eslint-disable camelcase -- Backend schemas use snake_case. */
-import { beforeEach, expect, it, mock, spyOn } from 'bun:test'
+import { beforeEach, expect, it, mock } from 'bun:test'
 
 import type { UserData } from '@/modules/auth/types'
 
-import { useGlobalToast } from '@/common/composables/useGlobalToast'
 import { useAppNavigation } from '@/modules/main/composables/useAppNavigation'
 import { useAuthControls } from '@/modules/main/composables/useAuthControls'
 import { useUserMenu } from '@/modules/main/composables/useUserMenu'
@@ -36,44 +35,30 @@ beforeEach(() => {
 		useMutation: () => ({ mutateAsync: logout, isLoading: ref(false) }),
 	})
 })
-it('derives navigation links directly from the weeks data', () => {
-	const weeks = ref<undefined | { id: string; name: string }[]>(undefined)
-	Object.assign(globalThis, { useQuery: () => ({ data: weeks }) })
+it('provides the application navigation links', () => {
 	const { navLinks } = useAppNavigation()
-	expect(navLinks.value[0]?.child).toBeUndefined()
-	weeks.value = [{ id: 'week-1', name: 'Week' }]
-	expect(navLinks.value[0]?.child).toEqual([
+	expect(navLinks.value).toEqual([
 		{
-			id: 'week-1',
-			title: 'Week',
-			to: { name: 'weeks-id', params: { id: 'week-1' } },
+			icon: 'lucide:calendar-days',
+			title: 'My Weeks',
+			to: 'my-weeks',
+		},
+		{
+			icon: 'lucide:utensils',
+			title: 'My Recipes',
+			to: 'my-recipes',
 		},
 	])
 })
-it('hides the current guest route and switches to authenticated controls', async () => {
-	const controls = useAuthControls(onNavigate)
+it('shows only guest controls for routes that are not the current guest route', () => {
+	const controls = useAuthControls()
 	expect(controls.showLogin.value).toBe(true)
 	route.name = 'login'
 	expect(controls.showLogin.value).toBe(false)
 	route.name = 'signup'
 	expect(controls.showSignup.value).toBe(false)
 	query.data.value = user
-	expect(controls.showLogout.value).toBe(true)
-	await controls.navigate('login')
-	expect(navigateTo).toHaveBeenCalledWith({ name: 'login' })
-	expect(onNavigate).toHaveBeenCalledTimes(1)
 })
-it.each([false, true])(
-	'returns home after logout from the auth controls: failure=%s',
-	async (fails) => {
-		spyOn(console, 'error').mockImplementation(mock())
-		if (fails) logout.mockRejectedValueOnce(new Error('offline'))
-		await useAuthControls(onNavigate).onLogout()
-		expect(navigateTo).toHaveBeenCalledWith({ name: 'index' })
-		expect(onNavigate).toHaveBeenCalledTimes(1)
-		expect(useGlobalToast().toasts.value.length).toBe(fails ? 1 : 0)
-	},
-)
 it.each([false, true])(
 	'the user menu navigates only after successful logout: failure=%s',
 	async (fails) => {

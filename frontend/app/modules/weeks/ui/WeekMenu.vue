@@ -27,16 +27,6 @@
 			Edit
 		</DropdownMenuItem>
 
-		<DropdownMenuItem
-			class="dropdown__item dropdown__item--disabled"
-			disabled
-			@click.prevent=""
-		>
-			<Icon name="lucide:copy" />
-
-			Duplicate
-		</DropdownMenuItem>
-
 		<DropdownMenuSeparator class="dropdown__separator" />
 
 		<DropdownMenuItem

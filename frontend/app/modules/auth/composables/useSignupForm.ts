@@ -5,6 +5,7 @@ import { getFormErrorMessage } from '@/modules/auth/utils/formError'
 
 export const useSignupForm = () => {
 	const form = reactive({ email: '', password: '', username: '' })
+
 	const { clearError, errors, validate } = useAuthFormValidation(schema)
 	const { isLoading, mutateAsync: request } = registerMutation()
 	const serverError = ref<null | string>(null)
